@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BarraAviso from '../components/BarraAviso.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import GuiaSalitre from '../components/GuiaSalitre.astro';
+import asociacion from '../content/asociacion.json';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Oculta la página de buscadores (propuestas, panel). */
+  noIndex?: boolean;
+  imagenOg?: string;
+}
+
+const { titulo, descripcion, noIndex = false, imagenOg = '/og/predeterminada.png' } = Astro.props;
+const tituloCompleto = titulo === 'Inicio' ? `ASOSALITRE · ${asociacion.lema}` : `${titulo} · ASOSALITRE`;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+
+const organizacion = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: asociacion.nombreLegal,
+  alternateName: 'ASOSALITRE',
+  url: 'https://asosalitre.com',
+  email: asociacion.correo,
+  slogan: asociacion.lema,
+  foundingDate: '1993',
+  taxID: asociacion.nit,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Carrera 68D No. 24A-50',
+    addressLocality: 'Bogotá',
+    addressRegion: 'Bogotá D.C.',
+    addressCountry: 'CO',
+  },
+  areaServed: 'Ciudad Salitre Occidental, UPZ 110, Fontibón, Bogotá',
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#FBFCF5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141A0A" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="ASOSALITRE" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL(imagenOg, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(organizacion)} />
+
+    <!-- Tema y tamaño de letra antes de pintar, para evitar parpadeo. -->
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        var t = null;
+        var l = null;
+        try {
+          t = localStorage.getItem('asosalitre-tema');
+          l = localStorage.getItem('asosalitre-letra');
+        } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        r.dataset.theme = t;
+        if (l === 'grande') r.dataset.letra = 'grande';
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh">
+    <a
+      href="#contenido"
+      class="font-display fixed top-2 left-2 z-50 -translate-y-24 rounded-full bg-accion px-5 py-3 font-semibold text-sobre-accion focus:translate-y-0"
+    >
+      Saltar al contenido
+    </a>
+    <BarraAviso />
+    <Header />
+    <main id="contenido" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFlotante />
+    <GuiaSalitre />
+
+    <script>
+      import { iniciarMovimiento } from '../scripts/movimiento';
+      import { prepararFormularios } from '../scripts/formularios';
+      iniciarMovimiento();
+      prepararFormularios();
+    </script>
+  </body>
+</html>

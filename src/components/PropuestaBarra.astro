@@ -1,0 +1,35 @@
+---
+/** Barra solo para revisar propuestas de diseño. No va en el sitio final. */
+interface Props {
+  actual: string;
+}
+const { actual } = Astro.props;
+const propuestas = [
+  { href: '/propuestas/hero-a', texto: 'Hero A' },
+  { href: '/propuestas/hero-b', texto: 'Hero B' },
+  { href: '/propuestas/periodico-1', texto: 'Periódico 1' },
+  { href: '/propuestas/periodico-2', texto: 'Periódico 2' },
+  { href: '/propuestas/periodico-3', texto: 'Periódico 3' },
+  { href: '/propuestas/periodico-4', texto: 'P4 · Blanco editorial' },
+  { href: '/propuestas/periodico-5', texto: 'P5 · Mosaico blanco' },
+  { href: '/propuestas/periodico-6', texto: 'P6 · Pliego' },
+  { href: '/propuestas/periodico-7', texto: 'P7 · Diario de antes' },
+];
+---
+
+<nav aria-label="Propuestas de diseño" class="border-b-2 border-dashed border-atencion/50 bg-[#fff6e5] text-[#5a3600]">
+  <div class="contenedor flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-[0.82rem]">
+    <a href="/propuestas" class="font-display font-semibold underline">Propuestas</a>
+    {
+      propuestas.map((p) => (
+        <a
+          href={p.href}
+          aria-current={actual === p.href ? 'page' : undefined}
+          class="inline-flex min-h-9 items-center rounded-full px-3 font-medium hover:bg-[#ffe7bd] aria-[current=page]:bg-[#5a3600] aria-[current=page]:text-white"
+        >
+          {p.texto}
+        </a>
+      ))
+    }
+  </div>
+</nav>

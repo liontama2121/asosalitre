@@ -1,0 +1,340 @@
+---
+import '@fontsource/unifrakturmaguntia/latin-400.css';
+import { Clock, ArrowRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+import AvisoMuestra from '../../components/AvisoMuestra.astro';
+import IconoMarca from '../../components/IconoMarca.astro';
+import Skyline from '../../components/Skyline.astro';
+import { muestra, secciones, seccion as buscarSeccion } from '../../lib/periodico';
+
+const [apertura, segunda, tercera, ...breves] = muestra;
+const compartir = (t: string) =>
+  `https://wa.me/?text=${encodeURIComponent(`${t} · Periódico Ciudad Salitre https://asosalitre.com/periodico`)}`;
+---
+
+<BaseLayout titulo="Propuesta Periódico 7" descripcion="Propuesta de diseño del Periódico Ciudad Salitre." noIndex>
+  <PropuestaBarra actual="/propuestas/periodico-7" />
+  <AvisoMuestra />
+
+  <div class="grano" aria-hidden="true"></div>
+
+  <div class="contenedor pt-8 pb-4 md:pt-12">
+    <article class="papel relative mx-auto max-w-[72rem] px-4 pt-6 pb-12 md:px-10 md:pt-8 md:pb-16" aria-labelledby="cabezote">
+      <!-- Cabezote con orejas -->
+      <header>
+        <div class="grid items-center gap-4 md:grid-cols-[11rem_1fr_11rem]">
+          <p class="oreja hidden md:block">
+            Edición 3<br />Bimestral y virtual
+          </p>
+          <h1 id="cabezote" class="cabezote text-center text-[3.1rem] leading-none md:text-[5.6rem] lg:text-[6rem]">
+            Ciudad Salitre
+          </h1>
+          <p class="oreja hidden text-right md:block">
+            Fundado en 1993<br />Salitre Occidental
+          </p>
+        </div>
+        <p class="mt-2 text-center text-[0.9rem] font-medium md:hidden">Edición 3 · Bimestral y virtual · Fundado en 1993</p>
+
+        <div class="filete-doble mt-4"></div>
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 text-[0.85rem] font-semibold">
+          <span>Periódico comunitario de ASOSALITRE</span>
+          <span class="hidden sm:inline">Ciudad Salitre Occidental, UPZ 110, Bogotá</span>
+        </div>
+        <div class="filete-simple"></div>
+
+        <nav aria-label="Secciones" class="mt-3">
+          <ul class="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-wrap md:justify-center">
+            {
+              secciones.map(({ slug, nombre }) => (
+                <li class="shrink-0">
+                  <a href={`/periodico/${slug}`} class="chip">{nombre}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <!-- Apertura -->
+      <section class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-0">
+        <article class="apertura min-w-0 lg:pr-8">
+          <p class="antetitulo">{buscarSeccion(apertura.seccion).nombre}</p>
+          <h2 class="titular mt-2 text-[2.1rem] leading-[1.02] md:text-[3.5rem]">
+            <a href="#" class="text-tinta no-underline hover:underline">
+              PESA: <span class="resaltado">cinco líneas de trabajo</span> para la seguridad de Ciudad Salitre Occidental
+            </a>
+          </h2>
+          <figure class="grabado mt-6">
+            <div class="grabado-img relative aspect-[16/9] overflow-hidden">
+              <Skyline alto="100%" ventanas />
+            </div>
+            <figcaption class="mt-2 text-[0.82rem] text-texto-2">
+              Ilustración de la silueta del sector. La foto real se agrega desde el panel.
+            </figcaption>
+          </figure>
+          <div class="cuerpo mt-6 md:columns-2 md:gap-8">
+            <p class="capitular">{apertura.bajada}</p>
+            <p class="mt-3">
+              El plan reúne a la Gerencia, la Vicepresidencia y la Comisión Institucional y de Seguridad, los
+              administradores, la comunidad afiliada y las entidades.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="#" class="btn btn-primario !min-h-11 !text-[0.92rem]">Leer la nota <ArrowRight size={18} aria-hidden="true" /></a>
+            <a href={compartir(apertura.titular)} target="_blank" rel="noopener" class="btn btn-secundario !min-h-11 !text-[0.92rem]">
+              <IconoMarca red="whatsapp" size={18} /> Compartir<span class="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+        </article>
+
+        <div class="lateral min-w-0 lg:pl-8">
+          {
+            [segunda, tercera].map((n, i) => (
+              <article class:list={['nota', i > 0 && 'mt-6 border-t-2 border-tinta pt-5']}>
+                <p class="antetitulo">{buscarSeccion(n.seccion).nombre}</p>
+                <h3 class="titular mt-1.5 text-[1.5rem] leading-[1.08] md:text-[1.75rem]">
+                  <a href="#" class="text-tinta no-underline hover:underline">{n.titular}</a>
+                </h3>
+                <p class="mt-3 text-[0.98rem]">{n.bajada}</p>
+              </article>
+            ))
+          }
+          <aside class="recuadro mt-6 p-5">
+            <p class="font-display text-[1.15rem] leading-tight font-bold">La edición completa</p>
+            <p class="mt-2 inline-flex items-center gap-2 text-[0.92rem]">
+              <Clock size={17} aria-hidden="true" class="text-atencion" /> PDF en preparación
+            </p>
+            <a href="/whatsapp" class="btn btn-primario mt-4 w-full !text-[0.92rem]">
+              <IconoMarca red="whatsapp" size={18} /> Recíbela por WhatsApp
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Breves en columnas -->
+      <div class="filete-doble mt-10"></div>
+      <section class="mt-6" aria-labelledby="breves-titulo">
+        <h2 id="breves-titulo" class="font-display text-center text-[1.05rem] font-bold">Breves del barrio</h2>
+        <div class="breves mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-5 lg:gap-0">
+          {
+            breves.map((n) => (
+              <article class="breve lg:px-5">
+                <p class="antetitulo">{buscarSeccion(n.seccion).nombre}</p>
+                <h3 class="titular mt-1 text-[1.12rem] leading-[1.15]">
+                  <a href="#" class="text-tinta no-underline hover:underline">{n.titular}</a>
+                </h3>
+                <p class="mt-2 text-[0.92rem]">{n.bajada}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Papel verdoso, en la familia de la paleta (no crema genérico). */
+  .papel {
+    --papel: #f3f6e4;
+    --texto: var(--verde-texto);
+    --texto-2: var(--gris-oliva);
+    --accion: var(--verde-profundo);
+    background-color: var(--papel);
+    color: var(--verde-texto);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.55), transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgb(126 154 42 / 0.1), transparent 50%);
+    box-shadow:
+      0 1px 2px rgb(30 42 11 / 0.08),
+      0 34px 60px -40px rgb(30 42 11 / 0.55);
+  }
+  :global([data-theme='dark']) .papel {
+    --papel: #e9eed2;
+  }
+  .grano {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .cabezote {
+    font-family: 'UnifrakturMaguntia', var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--verde-texto);
+  }
+  .oreja {
+    border: 1.5px solid var(--verde-texto);
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .filete-doble {
+    height: 6px;
+    border-top: 3px solid var(--verde-texto);
+    border-bottom: 1px solid var(--verde-texto);
+    transform-origin: center;
+  }
+  .filete-simple {
+    height: 1px;
+    background: var(--verde-texto);
+    transform-origin: center;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.7rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--verde-texto);
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1.5px rgb(30 42 11 / 0.25);
+    transition: background-color 200ms var(--ease-salida);
+  }
+  .chip:hover {
+    background: var(--verde-salitre);
+  }
+  .antetitulo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--verde-profundo);
+  }
+  .titular {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .resaltado {
+    background-image: linear-gradient(var(--verde-salitre), var(--verde-salitre));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 0.42em;
+  }
+  .grabado-img {
+    background: var(--verde-texto);
+    border: 1.5px solid var(--verde-texto);
+  }
+  /* Trama de puntos, como un fotograbado de imprenta. */
+  .grabado-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(30 42 11 / 0.55) 1px, transparent 1.6px);
+    background-size: 5px 5px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .cuerpo {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    text-align: left;
+  }
+  .capitular::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3.4em;
+    line-height: 0.85;
+    padding: 0.04em 0.08em 0 0;
+    color: var(--verde-profundo);
+  }
+  .recuadro {
+    border: 1.5px solid var(--verde-texto);
+    outline: 1px solid var(--verde-texto);
+    outline-offset: 3px;
+  }
+  @media (min-width: 64rem) {
+    .lateral {
+      border-left: 1px solid var(--verde-texto);
+    }
+    .breve + .breve {
+      border-left: 1px solid rgb(30 42 11 / 0.35);
+    }
+    .breve:first-child {
+      padding-left: 0;
+    }
+    .breve:last-child {
+      padding-right: 0;
+    }
+  }
+  .papel :global(.btn-primario) {
+    background: var(--verde-texto);
+    color: #fff;
+  }
+  .papel :global(.btn-primario:hover) {
+    background: #2c3d11;
+  }
+  .papel :global(.btn-secundario) {
+    color: var(--verde-texto);
+    box-shadow: inset 0 0 0 2px var(--verde-texto);
+  }
+  .papel :global(.btn-secundario:hover) {
+    background: rgb(207 224 138 / 0.5);
+  }
+  .papel :global(:focus-visible) {
+    outline-color: var(--verde-profundo);
+  }
+</style>
+
+<script>
+  import { animate, stagger, splitText, onScroll, createTimeline } from 'animejs';
+  import { hayMovimiento } from '../../scripts/movimiento';
+
+  if (hayMovimiento()) {
+    const { chars } = splitText('.cabezote', { chars: true, accessible: true });
+    const tl = createTimeline({ defaults: { ease: 'outExpo' } });
+    // La hoja cae sobre la mesa.
+    tl.add('.papel', { opacity: [0, 1], translateY: [50, 0], rotate: [-1.2, 0], duration: 1100 }, 0)
+      // Imprenta: cada letra se "estampa" con presión y tinta.
+      .add(
+        chars,
+        {
+          opacity: [0, 1],
+          scale: [1.8, 1],
+          filter: ['blur(6px)', 'blur(0px)'],
+          duration: 700,
+          delay: stagger(55),
+          ease: 'outBack(1.6)',
+        },
+        300,
+      )
+      .add('.oreja', { opacity: [0, 1], translateY: [-10, 0], duration: 600, delay: stagger(120) }, 700)
+      .add('.filete-doble, .filete-simple', { scaleX: [0, 1], duration: 900, ease: 'inOutExpo', delay: stagger(120) }, 800)
+      .add('.chip', { opacity: [0, 1], translateY: [8, 0], duration: 500, delay: stagger(35) }, 1100)
+      .add('.apertura .titular', { opacity: [0, 1], translateY: [20, 0], duration: 900 }, 1200)
+      // El subrayador pasa sobre la frase clave.
+      .add('.resaltado', { backgroundSize: ['0% 0.42em', '100% 0.42em'], duration: 900, ease: 'inOutQuart' }, 1700);
+
+    animate('.grabado-img', {
+      clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'],
+      duration: 1300,
+      ease: 'inOutExpo',
+      autoplay: onScroll({ target: '.grabado', enter: 'bottom-=5% top' }),
+    });
+    animate('.lateral > *', {
+      opacity: [0, 1],
+      translateY: [20, 0],
+      delay: stagger(120, { start: 1400 }),
+      duration: 900,
+      ease: 'outExpo',
+    });
+    animate('.breve', {
+      opacity: [0, 1],
+      translateY: [24, 0],
+      delay: stagger(90),
+      duration: 900,
+      ease: 'outExpo',
+      autoplay: onScroll({ target: '.breves', enter: 'bottom-=5% top' }),
+    });
+  }
+</script>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import Avatar from '../../components/Avatar.astro';
+import junta from '../../content/junta.json';
+
+type Persona = (typeof junta.junta)[number];
+const grupos: { titulo: string; personas: Persona[]; nota?: string }[] = [
+  { titulo: `Junta Directiva · ciclo ${junta.ciclo}`, personas: junta.junta, nota: junta.eleccion },
+  { titulo: 'Equipo administrativo', personas: junta.equipo },
+  { titulo: 'Revisoría fiscal', personas: junta.revisoria },
+];
+---
+
+<BaseLayout
+  titulo="Junta directiva y equipo"
+  descripcion="Junta Directiva de ASOSALITRE ciclo 2026 – 2027, equipo administrativo y revisoría fiscal."
+>
+  <CabeceraPagina
+    titulo="Junta directiva y equipo"
+    entradilla="Las personas que dirigen y atienden la asociación."
+    migas={[{ texto: 'Nosotros', href: '/nosotros' }, { texto: 'Junta y equipo' }]}
+  />
+
+  {
+    grupos.map((g, gi) => (
+      <section class:list={['py-16 md:py-20', gi % 2 === 1 && 'diario']} aria-labelledby={`g-${gi}`}>
+        <div class="contenedor">
+          <div class="filete-doble mb-5" />
+          <h2 id={`g-${gi}`} class="text-[1.8rem] md:text-[2.3rem]" data-titular>
+            {g.titulo}
+          </h2>
+          {g.nota && <p class="medida mt-3 text-texto-2">{g.nota}</p>}
+          <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-revelar>
+            {g.personas.map((p) => (
+              <li class="tarjeta flex items-center gap-5 p-5" data-revelar-hijo>
+                <Avatar nombre={p.nombre} publicado={p.publicado} foto={p.foto} />
+                <div class="min-w-0">
+                  {p.publicado && <p class="font-display text-[1.15rem] leading-tight font-bold">{p.nombre}</p>}
+                  <p class:list={[p.publicado ? 'mt-1 text-[0.95rem] text-accion font-semibold' : 'font-display text-[1.1rem] leading-tight font-bold']}>
+                    {p.cargo}
+                  </p>
+                  {p.publicado && p.conjunto && <p class="mt-1 text-[0.9rem] text-texto-2">{p.conjunto}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <p class="contenedor pb-4 text-[0.9rem] text-texto-2">
+    Los nombres y fotos se publican a medida que cada persona lo autoriza.
+  </p>
+</BaseLayout>

@@ -1,0 +1,169 @@
+---
+/**
+ * Silueta de edificios de Ciudad Salitre, inspirada en la del logo:
+ * techos escalonados, un techo a dos aguas y un domo (Maloka).
+ * Dos capas: #CFE08A (atrás) y #A9C25A (adelante).
+ * Cada edificio es una pieza propia (.edificio) para poder animarlo
+ * creciendo desde el suelo; sus ventanas van dentro del mismo grupo.
+ */
+interface Props {
+  class?: string;
+  /** Dibuja ventanas que se pueden "encender" con la animación. */
+  ventanas?: boolean;
+  /** Alto visible de la ilustración. */
+  alto?: string;
+  /** Para colorear distinto (p. ej. sobre fondo verde). */
+  tono?: 'marca' | 'sobre-marca';
+  etiqueta?: string;
+  /** 'cubrir' recorta (por defecto); 'estirar' sirve para franjas muy delgadas. */
+  ajuste?: 'cubrir' | 'estirar';
+}
+
+const {
+  class: clase = '',
+  ventanas = false,
+  alto = '100%',
+  tono = 'marca',
+  etiqueta,
+  ajuste = 'cubrir',
+} = Astro.props;
+
+const W = 1440;
+const H = 320;
+
+type Tipo = 'escalon' | 'pico' | 'domo' | 'torre';
+type Edificio = { w: number; h: number; tipo?: Tipo };
+
+// Capa de atrás: más alta, más espaciada.
+const atras: Edificio[] = [
+  { w: 90, h: 150 },
+  { w: 120, h: 230, tipo: 'escalon' },
+  { w: 70, h: 190 },
+  { w: 150, h: 270, tipo: 'torre' },
+  { w: 100, h: 205 },
+  { w: 130, h: 250, tipo: 'escalon' },
+  { w: 80, h: 175 },
+  { w: 140, h: 285, tipo: 'torre' },
+  { w: 110, h: 215, tipo: 'escalon' },
+  { w: 90, h: 165 },
+  { w: 160, h: 245, tipo: 'escalon' },
+  { w: 100, h: 190 },
+  { w: 100, h: 230 },
+];
+
+// Capa de adelante: más baja, con el techo a dos aguas y el domo.
+const adelante: Edificio[] = [
+  { w: 130, h: 110 },
+  { w: 110, h: 150, tipo: 'escalon' },
+  { w: 90, h: 95 },
+  { w: 170, h: 120, tipo: 'domo' },
+  { w: 120, h: 165, tipo: 'escalon' },
+  { w: 80, h: 120 },
+  { w: 150, h: 180 },
+  { w: 100, h: 130, tipo: 'escalon' },
+  { w: 140, h: 155 },
+  { w: 90, h: 105 },
+  { w: 150, h: 140, tipo: 'pico' },
+  { w: 110, h: 115 },
+];
+
+/** Contorno cerrado de un edificio, desde el suelo. */
+function contorno(x: number, e: Edificio) {
+  const top = H - e.h;
+  let d = `M${x} ${H} L${x} ${top}`;
+  if (e.tipo === 'escalon') {
+    const a = Math.round(e.w * 0.58);
+    d = `M${x} ${H} L${x} ${top} L${x + a} ${top} L${x + a} ${top + 26} L${x + e.w} ${top + 26}`;
+  } else if (e.tipo === 'torre') {
+    const m = Math.round(e.w * 0.3);
+    d = `M${x} ${H} L${x} ${top + 30} L${x + m} ${top + 30} L${x + m} ${top} L${x + e.w - m} ${top} L${x + e.w - m} ${top + 30} L${x + e.w} ${top + 30}`;
+  } else if (e.tipo === 'pico') {
+    d += ` L${x + e.w / 2} ${top - 46} L${x + e.w} ${top}`;
+  } else if (e.tipo === 'domo') {
+    const r = e.w / 2;
+    d += ` A${r} ${r * 0.62} 0 0 1 ${x + e.w} ${top}`;
+  } else {
+    d += ` L${x + e.w} ${top}`;
+  }
+  // +1 de traslape para que no se vean costuras entre edificios.
+  return `${d} L${x + e.w + 1} ${top + (e.tipo === 'escalon' ? 26 : e.tipo === 'torre' ? 30 : 0)} L${x + e.w + 1} ${H} Z`;
+}
+
+// Ventanas deterministas (sin aleatoriedad real para que el HTML sea estable).
+let semilla = 7;
+const rnd = () => {
+  semilla = (semilla * 9301 + 49297) % 233280;
+  return semilla / 233280;
+};
+function ventanasDe(x: number, e: Edificio) {
+  if (!ventanas || e.tipo === 'domo') return [];
+  const out: { x: number; y: number }[] = [];
+  const cols = Math.max(1, Math.floor((e.w - 24) / 26));
+  const filas = Math.max(1, Math.floor((e.h - 50) / 30));
+  const ox = x + (e.w - cols * 26) / 2 + 6;
+  for (let f = 0; f < filas; f++)
+    for (let c = 0; c < cols; c++) if (rnd() > 0.72) out.push({ x: ox + c * 26, y: H - e.h + 40 + f * 30 });
+  return out;
+}
+
+function piezas(lista: Edificio[], conVentanas: boolean) {
+  let x = 0;
+  return lista.map((e) => {
+    const p = { d: contorno(x, e), tipo: e.tipo, ventanas: conVentanas ? ventanasDe(x, e) : [], centro: x + e.w / 2 };
+    x += e.w;
+    return p;
+  });
+}
+
+const capaAtras = piezas(atras, false);
+const capaAdelante = piezas(adelante, true);
+const colorAtras = tono === 'marca' ? 'var(--verde-salitre)' : 'var(--verde-medio)';
+const colorAdelante = tono === 'marca' ? 'var(--verde-medio)' : 'var(--verde-hoja)';
+---
+
+<svg
+  class:list={['skyline', clase]}
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio={ajuste === 'estirar' ? 'none' : 'xMidYMax slice'}
+  style={`height:${alto}`}
+  role={etiqueta ? 'img' : undefined}
+  aria-label={etiqueta}
+  aria-hidden={etiqueta ? undefined : 'true'}
+  focusable="false"
+>
+  <g class="skyline-atras" fill={colorAtras}>
+    {capaAtras.map((p) => <path class="edificio" d={p.d} data-centro={p.centro} />)}
+  </g>
+  <g class="skyline-adelante" fill={colorAdelante}>
+    {
+      capaAdelante.map((p) => (
+        <g class:list={['edificio', p.tipo && `edificio-${p.tipo}`]} data-centro={p.centro}>
+          <path d={p.d} />
+          {p.ventanas.map((v) => (
+            <rect x={v.x} y={v.y} width="12" height="16" rx="2" class="ventana" />
+          ))}
+        </g>
+      ))
+    }
+  </g>
+</svg>
+
+<style>
+  .skyline {
+    width: 100%;
+    overflow: hidden;
+  }
+  /* Cada edificio crece desde su propia base. */
+  .skyline :global(.edificio) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .ventana {
+    fill: var(--blanco-hueso);
+    opacity: 0.55;
+  }
+  :global([data-theme='dark']) .ventana {
+    fill: #f4f8e2;
+    opacity: 0.7;
+  }
+</style>

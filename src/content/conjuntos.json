@@ -1,0 +1,15 @@
+{
+  "_nota": "La asociación no envió direcciones, unidades, año de afiliación ni coordenadas. Campos opcionales: el mapa se muestra solo cuando haya coordenadas.",
+  "resumen": "9 conjuntos · 1.291 unidades · ≈ 3.873 residentes",
+  "conjuntos": [
+    { "nombre": "CR Avenida Parque", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Caicú", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Balcones del Salitre", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Plaza Real I", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Plaza Real II", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Pontoverdi", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Portal del Salitre", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Puerto Vallarta", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null },
+    { "nombre": "CR Santa Mónica Club House", "direccion": null, "unidades": null, "anioAfiliacion": null, "coordenadas": null }
+  ]
+}

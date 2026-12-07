@@ -1,0 +1,175 @@
+---
+import { ArrowRight, Scale, Handshake, Sprout, HeartHandshake, ShieldCheck } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import Cifras from '../../components/Cifras.astro';
+import nosotros from '../../content/nosotros.json';
+
+const iconosValores = [Scale, Handshake, Sprout, HeartHandshake, ShieldCheck];
+---
+
+<BaseLayout
+  titulo="Quiénes somos"
+  descripcion="ASOSALITRE es la asociación de copropiedades de Ciudad Salitre Occidental desde 1993: misión, valores, principios, políticas, cifras y aliados."
+>
+  <CabeceraPagina
+    titulo="Quiénes somos"
+    entradilla="Una organización comunitaria sin ánimo de lucro, creada por líderes de la comunidad en 1993, que trabaja por el bien común de Ciudad Salitre Occidental."
+    migas={[{ texto: 'Nosotros' }]}
+  />
+
+  <!-- Texto principal -->
+  <section class="contenedor grid gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16" aria-label="Quiénes somos">
+    <div class="cuerpo-articulo medida space-y-5 text-[1.06rem] md:text-[1.1rem]" data-revelar>
+      {nosotros.parrafos.map((p, i) => <p class:list={[i === 0 && 'capitular']} data-revelar-hijo>{p}</p>)}
+    </div>
+    <aside class="lg:pt-2" aria-label="Más sobre la asociación">
+      <ul class="space-y-2">
+        <li><a href="/nosotros/gestion" class="enlace-lateral">Nuestra gestión <ArrowRight size={18} aria-hidden="true" /></a></li>
+        <li><a href="/nosotros/junta" class="enlace-lateral">Junta directiva y equipo <ArrowRight size={18} aria-hidden="true" /></a></li>
+        <li><a href="/conjuntos" class="enlace-lateral">Conjuntos afiliados <ArrowRight size={18} aria-hidden="true" /></a></li>
+        <li><a href="/transparencia" class="enlace-lateral">Transparencia <ArrowRight size={18} aria-hidden="true" /></a></li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- Misión (y visión cuando llegue) -->
+  <section class="diario py-16 md:py-24" aria-labelledby="mision-titulo">
+    <div class:list={['contenedor grid gap-10', nosotros.vision && 'lg:grid-cols-2']}>
+      <div data-revelar>
+        <div class="filete-doble mb-5"></div>
+        <h2 id="mision-titulo" class="text-[1.9rem] md:text-[2.4rem]" data-revelar-hijo>Misión</h2>
+        <p class="mt-5 max-w-[62ch] text-[1.15rem] leading-relaxed md:text-[1.25rem]" data-revelar-hijo>{nosotros.mision}</p>
+      </div>
+      {
+        nosotros.vision && (
+          <div data-revelar>
+            <div class="filete-doble mb-5" />
+            <h2 class="text-[1.9rem] md:text-[2.4rem]">Visión</h2>
+            <p class="mt-5 text-[1.15rem] leading-relaxed">{nosotros.vision}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="contenedor py-16 md:py-24" aria-labelledby="valores-titulo">
+    <h2 id="valores-titulo" class="text-[1.9rem] md:text-[2.4rem]" data-titular>Nuestros valores</h2>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-revelar>
+      {
+        nosotros.valores.map((v, i) => {
+          const Icono = iconosValores[i];
+          return (
+            <li class="tarjeta flex flex-col gap-3 p-6" data-revelar-hijo>
+              <Icono size={28} aria-hidden="true" class="text-accion" />
+              <h3 class="text-[1.2rem] break-words [hyphens:auto]" lang="es">{v.nombre}</h3>
+              <p class="text-[0.95rem] text-texto-2">{v.nombre} {v.texto}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <!-- Principios y políticas -->
+  <section class="contenedor grid gap-12 pb-16 md:pb-24 lg:grid-cols-[1fr_1.3fr]" aria-label="Principios y políticas">
+    <div data-revelar>
+      <div class="filete-doble mb-5"></div>
+      <h2 class="text-[1.7rem] md:text-[2.1rem]" data-revelar-hijo>Principios</h2>
+      <ol class="lista-numerada mt-6 space-y-4" data-revelar-hijo>
+        {nosotros.principios.map((p) => <li>{p}</li>)}
+      </ol>
+    </div>
+    <div data-revelar>
+      <div class="filete-doble mb-5"></div>
+      <h2 class="text-[1.7rem] md:text-[2.1rem]" data-revelar-hijo>Políticas</h2>
+      <ol class="lista-numerada mt-6 grid gap-4 md:grid-cols-2" data-revelar-hijo>
+        {nosotros.politicas.map((p) => <li>{p}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Cifras class="!pt-4" />
+
+  <!-- Aliados: solo nombres, sin logos -->
+  <section class="diario py-16 md:py-24" aria-labelledby="aliados-titulo">
+    <div class="contenedor">
+      <div class="filete-doble mb-5"></div>
+      <h2 id="aliados-titulo" class="text-[1.9rem] md:text-[2.4rem]" data-titular>Trabajamos con</h2>
+      <ul class="mt-8 flex flex-wrap gap-2.5" data-revelar>
+        {
+          nosotros.aliados.map((a) => (
+            <li class="aliado" data-revelar-hijo>
+              {a}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .capitular::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3.6em;
+    line-height: 0.82;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--accion);
+  }
+  .enlace-lateral {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.9rem;
+    background: var(--superficie-2);
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--texto);
+    text-decoration: none;
+    transition: background-color 200ms var(--ease-salida);
+  }
+  .enlace-lateral:hover {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .lista-numerada {
+    counter-reset: n;
+  }
+  .lista-numerada li {
+    counter-increment: n;
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .lista-numerada li::before {
+    content: counter(n);
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .aliado {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: var(--superficie);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: inset 0 0 0 1.5px var(--linea);
+  }
+</style>

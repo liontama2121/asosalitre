@@ -1,0 +1,167 @@
+---
+import { ArrowRight, MessageSquare, ShieldCheck, TriangleAlert } from '@lucide/astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import IlustracionNota from '../../../components/IlustracionNota.astro';
+import IconoMarca from '../../../components/IconoMarca.astro';
+import EtiquetaSeccion from '../../../components/EtiquetaSeccion.astro';
+import { muestra, seccion as buscarSeccion, urlNota, type Nota } from '../../../lib/periodico';
+
+export function getStaticPaths() {
+  return muestra.map((n) => ({ params: { seccion: n.seccion, slug: n.slug }, props: { nota: n } }));
+}
+
+const { nota } = Astro.props as { nota: Nota };
+const sec = buscarSeccion(nota.seccion);
+const relacionadas = muestra.filter((n) => n.slug !== nota.slug).slice(0, 3);
+const url = new URL(urlNota(nota), Astro.site).toString();
+const compartir = `https://wa.me/?text=${encodeURIComponent(`${nota.titular} · Periódico Ciudad Salitre ${url}`)}`;
+const articulo = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: nota.titular,
+  description: nota.bajada,
+  articleSection: sec.nombre,
+  author: { '@type': 'Organization', name: 'Gerencia Asosalitre' },
+  publisher: { '@type': 'Organization', name: 'ASOSALITRE' },
+  mainEntityOfPage: url,
+};
+---
+
+<BaseLayout titulo={nota.titular} descripcion={nota.bajada}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articulo)} />
+
+  <article class="nota">
+    <header class="diario pb-10">
+      <div class="contenedor pt-6">
+        <div class="filete-doble"></div>
+        <nav aria-label="Estás en" class="mt-3 text-[0.88rem]">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-texto-2">
+            <li><a href="/" class="underline-offset-4 hover:underline">Inicio</a></li>
+            <li class="flex items-center gap-2"><span aria-hidden="true">/</span><a href="/periodico" class="underline-offset-4 hover:underline">Periódico</a></li>
+            <li class="flex items-center gap-2">
+              <span aria-hidden="true">/</span><a href={`/periodico/${sec.slug}`} class="underline-offset-4 hover:underline">{sec.nombre}</a>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="mx-auto mt-10 max-w-[46rem] md:mt-14">
+          <div class="flex flex-wrap items-center gap-3">
+            <EtiquetaSeccion seccion={nota.seccion} />
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fff6e5] px-3 py-1.5 text-[0.82rem] font-semibold text-[#5a3600]">
+              <TriangleAlert size={15} aria-hidden="true" /> Nota de ejemplo
+            </span>
+          </div>
+          <h1 class="mt-5 text-[2.2rem] leading-[1.06] tracking-[-0.035em] md:text-[3.3rem]" data-titular="ya">{nota.titular}</h1>
+          <p class="bajada mt-5 text-[1.2rem] leading-relaxed text-texto-2 md:text-[1.32rem]">{nota.bajada}</p>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-linea pt-4">
+            <p class="text-[0.95rem]"><span class="text-texto-2">Por</span> <strong>Gerencia Asosalitre</strong> · Edición 3</p>
+            <a href={compartir} target="_blank" rel="noopener" class="btn btn-secundario !min-h-11 !text-[0.9rem]">
+              <IconoMarca red="whatsapp" size={18} /> Compartir<span class="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="contenedor">
+      <figure class="imagen-nota mx-auto -mt-2 max-w-[60rem] overflow-hidden rounded-[var(--radius-tarjeta)]">
+        <IlustracionNota seccion={nota.seccion} tono="oscuro" tamIcono={72} />
+      </figure>
+      <p class="mx-auto mt-2 max-w-[60rem] text-[0.82rem] text-texto-2">Ilustración de la sección {sec.nombre}. La foto de la nota se agrega desde el panel.</p>
+
+      <div class="cuerpo mx-auto mt-10 max-w-[42rem] md:mt-14">
+        {nota.cuerpo.map((p, i) => <p class:list={[i === 0 && 'capitular']}>{p}</p>)}
+
+        {
+          nota.enlaces && (
+            <div class="mt-10 flex flex-wrap gap-3">
+              {nota.enlaces.map((e) => (
+                <a href={e.href} class="btn btn-primario">
+                  {e.texto} <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Comentarios moderados -->
+      <section class="mx-auto mt-16 max-w-[42rem]" aria-labelledby="comentarios-titulo">
+        <div class="filete-doble mb-5"></div>
+        <h2 id="comentarios-titulo" class="flex items-center gap-3 text-[1.6rem]">
+          <MessageSquare size={26} aria-hidden="true" class="text-accion" /> Comentarios
+        </h2>
+        <p class="mt-3 text-texto-2">Aún no hay comentarios en esta nota.</p>
+        <div class="tarjeta mt-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p class="flex items-start gap-3 text-[0.98rem]">
+            <ShieldCheck size={22} aria-hidden="true" class="mt-0.5 shrink-0 text-accion" />
+            Solo pueden comentar vecinos con cuenta verificada. La gerencia revisa cada comentario antes de publicarlo.
+          </p>
+          <a href="/cuenta" class="btn btn-secundario shrink-0">Ingresar</a>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <!-- Más notas -->
+  <section class="diario mt-20 py-16 md:py-20" aria-labelledby="mas-titulo">
+    <div class="contenedor">
+      <div class="filete-doble mb-5"></div>
+      <h2 id="mas-titulo" class="text-[1.7rem] md:text-[2.1rem]">Más del periódico</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3" data-revelar>
+        {
+          relacionadas.map((n) => (
+            <li data-revelar-hijo>
+              <article class="tarjeta group relative flex h-full flex-col overflow-hidden">
+                <IlustracionNota seccion={n.seccion} tamIcono={32} />
+                <div class="flex flex-1 flex-col gap-2 p-5">
+                  <p class="text-[0.85rem] font-semibold text-accion">{buscarSeccion(n.seccion).nombre}</p>
+                  <h3 class="text-[1.15rem] leading-snug">
+                    <a href={urlNota(n)} class="text-texto no-underline after:absolute after:inset-0 group-hover:underline">
+                      {n.titular}
+                    </a>
+                  </h3>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Artículos: letra base de 19 px (brief). */
+  .cuerpo {
+    font-size: calc(1.1875rem * var(--escala) / var(--escala));
+    font-size: 1.0556rem;
+    line-height: 1.75;
+  }
+  .cuerpo p + p {
+    margin-top: 1.3em;
+  }
+  .capitular::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3.7em;
+    line-height: 0.8;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--accion);
+  }
+</style>
+
+<script>
+  import { animate } from 'animejs';
+  import { hayMovimiento } from '../../../scripts/movimiento';
+  if (hayMovimiento()) {
+    animate('.bajada', { opacity: [0, 1], translateY: [14, 0], duration: 900, delay: 500, ease: 'outExpo' });
+    animate('.imagen-nota', {
+      clipPath: ['inset(0 0 100% 0 round 1rem)', 'inset(0 0 0% 0 round 1rem)'],
+      duration: 1300,
+      delay: 400,
+      ease: 'inOutExpo',
+    });
+  }
+</script>

@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" src="/propuestas/periodico-3" style="width:100vw;height:100vh;border:0"></iframe>
+<script>
+const f=document.getElementById('f');
+f.onload=async()=>{const d=f.contentDocument;const w=f.contentWindow;
+ const espera=ms=>new Promise(r=>setTimeout(r,ms));
+ d.querySelector('.guia-abrir').click(); await espera(300);
+ const pregunta=async t=>{d.getElementById('guia-entrada').value=t;d.querySelector('.guia-form').requestSubmit();await espera(300)};
+ await pregunta('a que hora abren el sabado?');
+ await pregunta('hay un hueco en mi calle, como lo reporto');
+ await pregunta('cual es la receta del ajiaco');
+ const res=[...d.querySelectorAll('.guia-bot')].map(b=>b.textContent.slice(0,70));
+ console.log('QA-GUIA '+JSON.stringify(res));
+};
+</script></body></html>

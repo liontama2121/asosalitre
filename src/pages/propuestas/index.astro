@@ -1,0 +1,96 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+
+const heroes = [
+  {
+    href: '/propuestas/hero-a',
+    nombre: 'Hero A · Horizonte que se levanta',
+    texto:
+      'Fondo claro y amplio. El lema manda; la silueta de los edificios sube desde el suelo, se encienden las ventanas y los accesos rápidos se apoyan sobre ella.',
+  },
+  {
+    href: '/propuestas/hero-b',
+    nombre: 'Hero B · Cartelera del barrio',
+    texto:
+      'Bloque verde Salitre que se abre como un telón. A la derecha, un tablero «¿Qué necesitas hoy?» con periódico, eventos, contacto y horario de la sede.',
+  },
+];
+const periodicos = [
+  {
+    href: '/propuestas/periodico-1',
+    nombre: 'Periódico 1 · Tabloide digital',
+    texto: 'Cabezote gigante que se arma letra por letra, gran titular de apertura, riel de secciones fijo y rejilla suiza.',
+  },
+  {
+    href: '/propuestas/periodico-2',
+    nombre: 'Periódico 2 · Historias y feed',
+    texto: 'Pensado para el celular y WhatsApp: historias verticales por sección, filtro animado y botón para compartir cada nota.',
+  },
+  {
+    href: '/propuestas/periodico-3',
+    nombre: 'Periódico 3 · La edición como objeto',
+    texto: 'La portada de la edición como pieza física que se endereza con el scroll, índice que se dibuja y estante de ediciones.',
+  },
+  {
+    href: '/propuestas/periodico-4',
+    nombre: 'Periódico 4 · Blanco editorial',
+    texto: 'Página blanca para leer: una columna, titulares enormes que suben línea por línea y filas que se trazan al bajar.',
+  },
+  {
+    href: '/propuestas/periodico-5',
+    nombre: 'Periódico 5 · Mosaico blanco',
+    texto: 'Tarjetas blancas en una rejilla asimétrica, solo tipografía e íconos; el verde aparece al pasar el mouse.',
+  },
+  {
+    href: '/propuestas/periodico-6',
+    nombre: 'Periódico 6 · Pliego',
+    texto: 'Una hoja blanca de periódico que se despliega: cabezote centrado y notas en columnas, como el impreso pero en digital.',
+  },
+  {
+    href: '/propuestas/periodico-7',
+    nombre: 'Periódico 7 · Diario de antes',
+    texto: 'Periódico viejo con toque actual: cabezote gótico que se estampa letra por letra, filetes dobles, fotograbado en trama y subrayador verde.',
+  },
+];
+---
+
+<BaseLayout titulo="Propuestas" descripcion="Propuestas de diseño para revisión." noIndex>
+  <PropuestaBarra actual="/propuestas" />
+  <div class="contenedor py-14 md:py-20">
+    <h1 class="text-[2.4rem] md:text-[3.4rem]">Propuestas de diseño · Fase 1</h1>
+    <p class="medida mt-4 text-texto-2">
+      Para revisión de la gerencia. Elige un hero y una dirección para el periódico; también se pueden combinar ideas.
+      Los titulares del periódico usan hechos reales de la asociación como ejemplo de diagramación: no son noticias
+      publicadas.
+    </p>
+
+    {
+      [
+        { titulo: 'Portada (hero)', items: heroes },
+        { titulo: 'Periódico Ciudad Salitre', items: periodicos },
+      ].map((g) => (
+        <section class="mt-14">
+          <h2 class="text-[1.6rem]">{g.titulo}</h2>
+          <ul class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-revelar>
+            {g.items.map((p) => (
+              <li data-revelar-hijo>
+                <a
+                  href={p.href}
+                  class="group flex h-full flex-col gap-3 rounded-[var(--radius-tarjeta)] bg-superficie p-6 text-texto no-underline shadow-[0_10px_30px_-20px_rgb(30_42_11/0.6)] transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <span class="font-display text-[1.2rem] font-bold">{p.nombre}</span>
+                  <span class="text-[0.95rem] text-texto-2">{p.texto}</span>
+                  <span class="mt-auto inline-flex items-center gap-2 font-semibold text-accion">
+                    Ver propuesta <ArrowRight size={18} aria-hidden="true" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

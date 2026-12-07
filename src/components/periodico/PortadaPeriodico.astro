@@ -1,0 +1,198 @@
+---
+/**
+ * Portada del Periódico Ciudad Salitre: la edición como objeto sobre el
+ * plano real del sector, con tráfico, y la ciudad que se construye.
+ * Se usa en la portada del sitio (/) y en /periodico.
+ */
+import { BookOpen, FileText, Clock, Pause, Play } from '@lucide/astro';
+import Skyline from '../Skyline.astro';
+import MapaSalitre from '../MapaSalitre.astro';
+import { muestra, seccion as buscarSeccion } from '../../lib/periodico';
+
+interface Props {
+  /** h1 en /periodico; h2 en la portada del sitio (que tiene su propio h1). */
+  nivel?: 'h1' | 'h2';
+  enlaceLeer?: string;
+  enlaceEdiciones?: string;
+}
+const { nivel = 'h1', enlaceLeer = '#indice', enlaceEdiciones = '#estante' } = Astro.props;
+const Titulo = nivel;
+const portada = muestra.slice(0, 3);
+---
+
+<div class="grano" aria-hidden="true"></div>
+<div class="diario portada-periodico relative isolate pb-4">
+  <div class="fondo-mapa absolute inset-x-0 top-0 -z-10 h-[56rem] overflow-hidden md:h-[60rem]" aria-hidden="true">
+    <MapaSalitre tono="papel" trafico />
+  </div>
+
+  <!-- Cabecera de diario -->
+  <div class="contenedor pt-6">
+    <div class="filete-doble"></div>
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2.5 text-[0.88rem] font-semibold">
+      <span class="font-display text-[1rem] font-bold">Periódico Ciudad Salitre</span>
+      <span>Edición 3 · Bimestral y virtual</span>
+      <span class="hidden md:inline">Ciudad Salitre Occidental, Bogotá</span>
+    </div>
+    <div class="filete-simple"></div>
+  </div>
+
+  <!-- La edición como objeto -->
+  <section
+    class="objeto contenedor grid items-center gap-12 pt-10 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16"
+    aria-labelledby="edicion-titulo"
+  >
+    <div class="escena order-2 mx-auto w-full max-w-[25rem] lg:order-1" aria-hidden="true">
+      <div class="portada-3d">
+        <div class="portada-inclinada">
+          <div class="portada relative isolate overflow-hidden rounded-[0.9rem] bg-tinta p-6 text-niebla md:p-7">
+            <div class="flex items-center justify-between text-[0.72rem] font-semibold text-salitre">
+              <span>Edición 3</span><span>ASOSALITRE</span>
+            </div>
+            <p class="font-display mt-3 text-[3.1rem] leading-[0.88] font-bold tracking-[-0.05em] md:text-[3.5rem]">
+              Ciudad<br />Salitre
+            </p>
+            <ul class="mt-6 space-y-3.5">
+              {
+                portada.map((n, i) => (
+                  <li class:list={['border-t border-white/15 pt-3', i === 2 && 'hidden sm:block']}>
+                    <span class="block text-[0.68rem] font-semibold text-salitre">{buscarSeccion(n.seccion).nombre}</span>
+                    <span class="font-display mt-0.5 block text-[0.95rem] leading-[1.2] font-semibold">{n.titular}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="absolute inset-0 -z-20"><MapaSalitre tono="portada" class="mapa-en-portada" /></div>
+            <div class="silueta-portada absolute inset-x-0 bottom-0 -z-10 h-28"><Skyline alto="100%" ventanas /></div>
+            <div class="brillo pointer-events-none absolute inset-0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <Titulo id="edicion-titulo" class="text-[2.6rem] leading-[1.02] tracking-[-0.04em] md:text-[4rem]" data-titular="ya">
+        Periódico Ciudad Salitre, edición 3
+      </Titulo>
+      <p class="medida mt-5 text-[1.1rem] text-texto-2">
+        Bimestral y virtual. Lo fundamos en 1993 y hoy llega a tu celular por los grupos institucionales de WhatsApp.
+      </p>
+      <p class="mt-5 inline-flex items-center gap-2 rounded-full bg-superficie-2 px-4 py-2 text-[0.92rem] font-medium">
+        <Clock size={18} aria-hidden="true" class="text-atencion" /> PDF en preparación
+      </p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <a href={enlaceLeer} class="btn btn-primario !min-h-14 !px-7" data-magnetico>
+          <BookOpen size={22} aria-hidden="true" /> Leer en línea
+        </a>
+        <a href={enlaceEdiciones} class="btn btn-secundario !min-h-14 !px-7">
+          <FileText size={20} aria-hidden="true" /> Ediciones anteriores
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- La ciudad se construye a la entrada de la página -->
+  <div class="ciudad-entrada relative mt-10 h-36 md:mt-14 md:h-52 lg:h-60">
+    <Skyline ventanas alto="100%" etiqueta="Silueta de los edificios de Ciudad Salitre" />
+  </div>
+  <div class="h-3 bg-[var(--verde-medio)]" aria-hidden="true"></div>
+
+  <div class="contenedor mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.78rem] text-texto-2">
+    <p>
+      Plano de Ciudad Salitre:{' '}
+      <a href="https://www.openstreetmap.org/copyright" class="underline underline-offset-2" rel="noopener">© colaboradores de OpenStreetMap</a>
+    </p>
+    <button
+      type="button"
+      class="btn-pausa inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold text-texto hover:bg-superficie-2"
+      aria-pressed="false"
+      hidden
+    >
+      <Pause size={16} aria-hidden="true" class="icono-pausa" />
+      <Play size={16} aria-hidden="true" class="icono-play hidden" />
+      <span>Pausar movimiento del plano</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  /* Plano real del sector como fondo, desvanecido hacia abajo y los bordes. */
+  .fondo-mapa {
+    mask-image: radial-gradient(ellipse 70% 75% at 50% 30%, black 25%, transparent 85%);
+  }
+  @media (min-width: 64rem) {
+    .fondo-mapa {
+      mask-image:
+        linear-gradient(to right, black 0%, black 38%, rgb(0 0 0 / 0.35) 58%, rgb(0 0 0 / 0.35) 100%),
+        radial-gradient(ellipse 80% 80% at 45% 35%, black 30%, transparent 85%);
+      mask-composite: intersect;
+    }
+  }
+  .portada-periodico {
+    border-top: 1px solid rgb(30 42 11 / 0.08);
+  }
+  .portada-3d {
+    perspective: 1400px;
+  }
+  .portada-inclinada {
+    transform-style: preserve-3d;
+    transform: rotateY(-16deg) rotateX(7deg) rotateZ(-1.5deg);
+  }
+  .portada {
+    aspect-ratio: 3 / 4.15;
+    box-shadow:
+      22px 34px 60px -24px rgb(30 42 11 / 0.55),
+      2px 2px 0 rgb(255 255 255 / 0.04) inset;
+  }
+  :global([data-theme='dark']) .portada {
+    box-shadow:
+      0 0 0 1px rgb(207 224 138 / 0.28),
+      22px 34px 60px -24px rgb(0 0 0 / 0.7);
+  }
+  .brillo {
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.1), transparent 40%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portada-inclinada {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { animate, onScroll } from 'animejs';
+  import { hayMovimiento, levantarSilueta } from '../../scripts/movimiento';
+  import { iniciarPlano } from '../../scripts/plano';
+
+  iniciarPlano({ contenedor: '.portada-periodico', zonaPuntero: '.objeto' });
+
+  if (hayMovimiento()) {
+    levantarSilueta(document.querySelector('.silueta-portada'), { retraso: 900, ritmo: 0.8 });
+
+    // Entrada: la portada cae sobre la mesa.
+    animate('.portada-3d', { opacity: [0, 1], translateY: [-60, 0], rotate: [-8, 0], duration: 1400, ease: 'outElastic(1, .75)' });
+
+    // Con el scroll, la portada se endereza y crece.
+    animate('.portada-inclinada', {
+      rotateY: [-16, 0],
+      rotateX: [7, 0],
+      rotateZ: [-1.5, 0],
+      scale: [1, 1.04],
+      ease: 'linear',
+      autoplay: onScroll({ target: '.objeto', enter: 'top top', leave: 'top bottom', sync: 0.4 }),
+    });
+
+    // La portada se inclina siguiendo al puntero.
+    const escena = document.querySelector<HTMLElement>('.escena');
+    const portada = document.querySelector<HTMLElement>('.portada');
+    if (escena && portada && matchMedia('(pointer: fine)').matches) {
+      escena.addEventListener('pointermove', (e) => {
+        const r = escena.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        animate(portada, { rotateY: px * 10, rotateX: -py * 8, duration: 400, ease: 'outQuad' });
+      });
+      escena.addEventListener('pointerleave', () => animate(portada, { rotateY: 0, rotateX: 0, duration: 900, ease: 'outElastic(1, .6)' }));
+    }
+  }
+</script>

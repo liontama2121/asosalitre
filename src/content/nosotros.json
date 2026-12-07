@@ -1,0 +1,77 @@
+{
+  "parrafos": [
+    "Somos una organización comunitaria de carácter civil sin ánimo de lucro, creada por líderes de la comunidad en el año 1993, la cual trabaja por el bien común de sus afiliados en el sector de Ciudad Salitre Occidental en todo lo relacionado con el bienestar, la promoción, la integración y la generación de espacios que permitan a las copropiedades adelantar acciones en favor de los intereses comunes para el disfrute, cuidado y defensa de nuestro sector.",
+    "A su vez realizamos una gestión institucional permanente, que permite a la comunidad salitrense recibir atención a través de programas y servicios de carácter comunitario, más la gestión respectiva ante los actores públicos y privados que tengan incidencia y responsabilidad en el cuidado de nuestros espacios.",
+    "Asosalitre vela por el bienestar de todos sus integrantes. A través de la labor comunitaria promueve la importancia de creer en la integración y el fortalecimiento del núcleo familiar, el fortalecimiento de los valores de buena vecindad y sentido de pertenencia por el sector, y avanza bajo el compromiso de la unidad y la participación."
+  ],
+  "mision": "La Asociación de Copropiedades y Entes Jurídicos de Ciudad Salitre Occidental –ASOSALITRE– es una persona de carácter civil, de derecho privado, sin ánimo de lucro, de beneficio social y comunitario para el desarrollo, integración y organización de Ciudad Salitre, reconocida jurídicamente mediante Resolución No. 041 de julio 2 de 1993, emanada de la Alcaldía Menor de Fontibón y debidamente inscrita en la Cámara de Comercio de Bogotá.",
+  "vision": null,
+  "_todoVision": "TODO: la asociación no envió la visión. El bloque se oculta mientras sea null.",
+  "valores": [
+    { "nombre": "Respeto", "texto": "por los lineamientos y bases de la Asociación." },
+    { "nombre": "Tolerancia", "texto": "ante las diferencias de opinión." },
+    { "nombre": "Compromiso", "texto": "por el cuidado y bienestar de la comunidad y su entorno." },
+    { "nombre": "Solidaridad", "texto": "por la labor comunitaria y su participación activa en ella." },
+    { "nombre": "Responsabilidad social", "texto": "en las labores establecidas y los compromisos adquiridos." }
+  ],
+  "principios": [
+    "Ingreso libre y voluntario.",
+    "Igualdad de derechos y obligaciones de sus asociados.",
+    "Solidaridad, cooperación e integración comunitaria.",
+    "Respeto a las minorías, pluralismo y tolerancia en el manejo de las opiniones diferentes.",
+    "Participación y control democrático."
+  ],
+  "politicas": [
+    "Nuestros asociados son valiosos y por ello procuramos su cuidado y permanencia.",
+    "Trabajamos conjuntamente con los asociados y entidades públicas locales, distritales y nacionales, y privadas, para lograr los objetivos propuestos.",
+    "Nuestras relaciones con terceros son transparentes y de mutuo beneficio.",
+    "Respetamos las diferencias personales y honramos nuestros compromisos.",
+    "Somos persistentes y constantes para alcanzar el logro de nuestras metas.",
+    "Alcanzaremos nuestros objetivos con liderazgo, confiabilidad y acción deliberada.",
+    "Somos socialmente responsables y cuidadosos del ambiente."
+  ],
+  "aliados": [
+    "Alcaldía Local de Fontibón",
+    "Secretarías de Integración Social, Seguridad y Convivencia, Ambiente y Salud",
+    "IPES",
+    "IDPAC",
+    "DADEP",
+    "Policía MEBOG",
+    "Ciudad Limpia",
+    "Cámara de Comercio de Bogotá",
+    "CC Salitre Plaza",
+    "Maloka",
+    "Terminal de Transporte",
+    "Espacios comunitarios del sector"
+  ],
+  "hitos": [
+    { "anio": "1993", "texto": "Defensa de la entrega de constructoras y del desarrollo urbanístico del sector." },
+    { "anio": "1993", "texto": "Fundadores de medios comunitarios para nuestro sector: el Periódico Ciudad Salitre." },
+    { "anio": "2010", "texto": "Gestión para la recuperación de la zona pública de Maloka por presencia de las llamadas «tribus urbanas»." },
+    { "anio": "2010", "texto": "Apoyo a la implementación del Plan Cuadrantes de la Policía MEBOG." },
+    { "anio": "2023", "texto": "Apoyo a la creación de la huerta Uaque Maloka – Ambiente." },
+    { "anio": "Desde 2023", "texto": "Gestión y apoyo a las megatomas interinstitucionales de la Alcaldía Local, la Terminal, la Policía y otras entidades para la recuperación de espacios." },
+    { "anio": "2025", "texto": "Apoyo y gestión desde el Comité de Diálogo y Gestión para evitar el traslado de la comunidad Emberá a la sede del IDPAC." }
+  ],
+  "gestionHistorica": [
+    "Gestión y organización para evitar la estratificación de toda la UPZ 110.",
+    "Construcción del CAI Salitre.",
+    "Unificación de tarifas de las visitas de verificación de conexiones de gas en las unidades residenciales.",
+    "Recuperación de la pista de patinaje de la Calle 25.",
+    "Acompañamiento a la cancha de fútbol 10 del IDRD en el Parque del Fuego.",
+    "Cambio de la iluminación pública a luz LED."
+  ],
+  "gestionPermanente": [
+    "Recuperación de infraestructura del espacio público, mantenimiento de malla vial y mobiliario.",
+    "Lavado de puentes peatonales y recuperación de espacios.",
+    "Siembra y cuidado del arbolado y las zonas ambientales.",
+    "Seguimiento y veeduría a proyectos de infraestructura distrital como TransMilenio y actualmente Regiotram."
+  ],
+  "logros": [
+    "Mantenimiento y renovación de la infraestructura de nuestro espacio público.",
+    "Modelo de seguridad externa que apoya la labor de la Policía MEBOG.",
+    "Instalación del CAI Salitre.",
+    "Se evitó el proceso distrital de estratificación general de toda la UPZ 110."
+  ],
+  "_todoLogro": "TODO: el quinto logro llegó incompleto («Apoyo y participación en el…»). Agregarlo cuando la asociación lo envíe."
+}

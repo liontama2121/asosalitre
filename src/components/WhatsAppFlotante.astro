@@ -1,0 +1,35 @@
+---
+import IconoMarca from './IconoMarca.astro';
+import asociacion from '../content/asociacion.json';
+
+const { whatsapp } = asociacion;
+const url = `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(whatsapp.mensajeInicial)}`;
+---
+
+<a
+  href={url}
+  rel="noopener"
+  target="_blank"
+  class="wa-flotante fixed right-4 bottom-4 z-20 inline-flex h-14 items-center gap-2 rounded-full bg-[#1e2a0b] pr-5 pl-4 font-display text-[0.95rem] font-semibold text-white no-underline shadow-[0_10px_30px_-10px_rgb(30_42_11/0.6)] md:right-6 md:bottom-6"
+  aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
+>
+  <span class="wa-icono grid h-9 w-9 place-items-center rounded-full bg-[#25d366] text-[#0b3d1f]">
+    <IconoMarca red="whatsapp" size={20} />
+  </span>
+  <span class="hidden sm:inline">Escríbenos</span>
+</a>
+
+<style>
+  .wa-flotante {
+    transition:
+      transform 250ms var(--ease-salida),
+      box-shadow 250ms var(--ease-salida);
+  }
+  .wa-flotante:hover {
+    transform: translateY(-2px);
+  }
+  :global([data-theme='dark']) .wa-flotante {
+    background: #cfe08a;
+    color: #1e2a0b;
+  }
+</style>

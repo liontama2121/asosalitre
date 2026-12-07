@@ -1,0 +1,173 @@
+---
+import { ArrowUpRight, Clock, FileText } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+import AvisoMuestra from '../../components/AvisoMuestra.astro';
+import IconoMarca from '../../components/IconoMarca.astro';
+import Skyline from '../../components/Skyline.astro';
+import { muestra, seccion as buscarSeccion } from '../../lib/periodico';
+
+// Rejilla de 4 × 3 en escritorio: cada celda tiene contenido (sin huecos).
+const notas = muestra.slice(0, 6);
+const forma = [
+  'lg:col-span-2 lg:row-span-2', // apertura
+  '',
+  '',
+  'lg:col-span-2',
+  '',
+  '',
+];
+---
+
+<BaseLayout titulo="Propuesta Periódico 5" descripcion="Propuesta de diseño del Periódico Ciudad Salitre." noIndex>
+  <PropuestaBarra actual="/propuestas/periodico-5" />
+  <AvisoMuestra />
+
+  <header class="contenedor pt-10 md:pt-14">
+    <h1 class="titulo-mosaico text-[2.4rem] leading-none tracking-[-0.045em] md:text-[4rem]">Periódico Ciudad Salitre</h1>
+    <p class="mt-4 text-[1.05rem] text-texto-2">Edición 3 · bimestral y virtual · por Gerencia Asosalitre</p>
+  </header>
+
+  <section class="contenedor mt-10" aria-label="Notas de la edición">
+    <ul class="mosaico grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(3,minmax(15rem,auto))]">
+      {
+        notas.map((n, i) => {
+          const { Icono, nombre } = buscarSeccion(n.seccion);
+          const grande = i === 0;
+          return (
+            <li class:list={['pieza', forma[i]]}>
+              <article class:list={['tile group relative flex h-full flex-col', grande && 'tile-grande']}>
+                <div class="flex items-start justify-between gap-4">
+                  <span class:list={['sello grid place-items-center rounded-full', grande ? 'h-16 w-16' : 'h-12 w-12']}>
+                    <Icono size={grande ? 30 : 22} stroke-width={1.75} aria-hidden="true" />
+                  </span>
+                  <span class="flecha grid h-11 w-11 place-items-center rounded-full" aria-hidden="true">
+                    <ArrowUpRight size={20} />
+                  </span>
+                </div>
+                <p class="mt-6 text-[0.9rem] font-semibold text-accion">{nombre}</p>
+                <h2
+                  class:list={[
+                    'mt-2 leading-[1.12] tracking-[-0.025em]',
+                    grande ? 'text-[1.9rem] md:text-[2.7rem]' : 'text-[1.2rem] md:text-[1.3rem]',
+                  ]}
+                >
+                  <a href="#" class="text-texto no-underline after:absolute after:inset-0">{n.titular}</a>
+                </h2>
+                {(grande || i === 3) && <p class="mt-4 max-w-[52ch] text-texto-2">{n.bajada}</p>}
+                {grande && (
+                  <div class="pointer-events-none mt-auto -mx-7 -mb-7 h-28 pt-6 md:-mx-9 md:-mb-9" aria-hidden="true">
+                    <Skyline alto="100%" />
+                  </div>
+                )}
+                <span class="barra absolute inset-x-0 bottom-0 h-1.5 origin-left bg-[var(--verde-salitre)]" aria-hidden="true"></span>
+              </article>
+            </li>
+          );
+        })
+      }
+      <li class="pieza">
+        <div class="tile flex h-full flex-col">
+          <FileText size={26} aria-hidden="true" class="text-accion" />
+          <p class="font-display mt-6 text-[1.25rem] leading-tight font-bold">Edición 3 en PDF</p>
+          <p class="mt-2 inline-flex items-center gap-2 text-[0.95rem] text-texto-2">
+            <Clock size={18} aria-hidden="true" class="text-atencion" /> En preparación
+          </p>
+          <a href="/periodico/ediciones" class="enlace mt-auto pt-6">Ver ediciones</a>
+        </div>
+      </li>
+      <li class="pieza">
+        <div class="tile tile-wa flex h-full flex-col">
+          <IconoMarca red="whatsapp" size={28} />
+          <p class="font-display mt-6 text-[1.25rem] leading-tight font-bold">Recíbelo por WhatsApp</p>
+          <p class="mt-2 text-[0.95rem]">Únete a los grupos institucionales.</p>
+          <a href="/whatsapp" class="btn btn-marca mt-auto self-start">Unirme</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .tile {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    background: var(--superficie);
+    box-shadow:
+      0 1px 0 rgb(var(--sombra) / 0.04),
+      0 14px 34px -26px rgb(var(--sombra) / 0.55);
+    transition:
+      transform 350ms var(--ease-salida),
+      box-shadow 350ms var(--ease-salida);
+  }
+  @media (min-width: 48rem) {
+    .tile-grande {
+      padding: 2.25rem;
+    }
+  }
+  .tile:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgb(var(--sombra) / 0.04),
+      0 24px 44px -26px rgb(var(--sombra) / 0.6);
+  }
+  .sello {
+    background: var(--verde-niebla);
+    color: var(--verde-profundo);
+  }
+  :global([data-theme='dark']) .sello {
+    background: #2e3b18;
+    color: var(--verde-salitre);
+  }
+  .flecha {
+    color: var(--texto-2);
+    transition:
+      transform 350ms var(--ease-salida),
+      background-color 250ms,
+      color 250ms;
+  }
+  .group:hover .flecha {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+    transform: rotate(45deg);
+  }
+  .barra {
+    transform: scaleX(0);
+    transition: transform 450ms var(--ease-salida);
+  }
+  .group:hover .barra,
+  .group:focus-within .barra {
+    transform: scaleX(1);
+  }
+  .tile-wa {
+    background: var(--verde-texto);
+    color: var(--verde-niebla);
+  }
+  .tile-wa :global(svg) {
+    color: var(--verde-salitre);
+  }
+  :global([data-theme='dark']) .tile-wa {
+    background: #2e3b18;
+  }
+</style>
+
+<script>
+  import { animate, stagger, splitText } from 'animejs';
+  import { hayMovimiento } from '../../scripts/movimiento';
+
+  if (hayMovimiento()) {
+    const { chars } = splitText('.titulo-mosaico', { chars: { wrap: 'clip' }, accessible: true });
+    animate(chars, { translateY: ['100%', '0%'], duration: 900, delay: stagger(22, { start: 100 }), ease: 'outExpo' });
+    const columnas = matchMedia('(min-width: 64rem)').matches ? 4 : matchMedia('(min-width: 48rem)').matches ? 2 : 1;
+    animate('.pieza', {
+      opacity: [0, 1],
+      scale: [0.92, 1],
+      translateY: [30, 0],
+      duration: 1000,
+      delay: stagger(80, { grid: [columnas, Math.ceil(8 / columnas)], from: 'first', start: 400 }),
+      ease: 'outElastic(1, .85)',
+    });
+  }
+</script>

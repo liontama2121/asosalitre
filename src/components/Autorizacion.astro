@@ -1,0 +1,17 @@
+---
+/** Casilla de autorización de datos (Ley 1581 de 2012). Siempre SIN marcar. */
+import sitio from '../content/sitio.json';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div class="flex items-start gap-3">
+  <input id={id} name="autorizacion" type="checkbox" required class="casilla" />
+  <input type="hidden" name="politicaVersion" value={sitio.politicaVersion} />
+  <label for={id} class="text-[0.95rem]">
+    Autorizo a ASOSALITRE a tratar mis datos personales para atender esta solicitud, según la
+    <a href="/privacidad" class="enlace">política de tratamiento de datos</a> (Ley 1581 de 2012).
+  </label>
+</div>

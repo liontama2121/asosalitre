@@ -1,0 +1,124 @@
+---
+import { Megaphone, ArrowRight, Newspaper, HeartHandshake, CalendarDays, MessageCircle } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Skyline from '../../components/Skyline.astro';
+import Cifras from '../../components/Cifras.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+
+const accesos = [
+  { href: '/periodico', titulo: 'Periódico', texto: 'Ediciones bimestrales y noticias del sector.', Icono: Newspaper },
+  { href: '/programas', titulo: 'Programas', texto: 'Seguridad, emprendimiento, emergencias y más.', Icono: HeartHandshake },
+  { href: '/eventos', titulo: 'Eventos', texto: 'Asambleas, jornadas y actividades.', Icono: CalendarDays },
+  { href: '/contacto', titulo: 'Contacto', texto: 'Escríbenos o visítanos en la sede.', Icono: MessageCircle },
+];
+---
+
+<BaseLayout
+  titulo="Propuesta Hero A"
+  descripcion="Propuesta de portada A para el sitio de ASOSALITRE."
+  noIndex
+>
+  <PropuestaBarra actual="/propuestas/hero-a" />
+
+  <section class="hero-a relative isolate overflow-hidden" aria-labelledby="hero-titulo">
+    <div class="patron-ventanas absolute inset-0 -z-10 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]"></div>
+
+    <div class="contenedor pt-12 md:pt-20 lg:pt-24">
+      <div class="max-w-[44rem]">
+        <h1
+          id="hero-titulo"
+          class="text-[2.6rem] leading-[1.05] tracking-[-0.035em] md:text-[4.2rem] lg:text-[4.9rem]"
+          data-titular="ya"
+        >
+          ¡Unidos Hacemos La Diferencia!
+        </h1>
+        <p class="hero-sub mt-6 max-w-[34rem] text-[1.1rem] leading-relaxed text-texto-2 md:text-[1.2rem]">
+          Somos la asociación de los conjuntos de Ciudad Salitre Occidental. Cuidamos, gestionamos y defendemos nuestro
+          sector desde 1993.
+        </p>
+        <div class="hero-ctas mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="/reporta" class="btn btn-primario !min-h-14 !px-7 !text-[1.05rem]" data-magnetico>
+            <Megaphone size={22} aria-hidden="true" />
+            Reporta una situación
+          </a>
+          <a href="/programas" class="btn btn-secundario !min-h-14 !px-7 !text-[1.05rem]">
+            Conoce nuestros programas
+            <ArrowRight size={20} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-silueta relative mt-12 h-[11rem] md:mt-10 md:h-[16rem] lg:mt-8 lg:h-[19rem]">
+      <Skyline ventanas alto="100%" etiqueta="Silueta de los edificios de Ciudad Salitre" />
+    </div>
+    <div class="h-10 bg-[var(--verde-medio)] md:h-14"></div>
+  </section>
+
+  <!-- Accesos rápidos: tarjetas apoyadas sobre el "suelo" de la silueta -->
+  <section aria-labelledby="accesos-titulo" class="relative bg-[var(--verde-medio)] pb-16">
+    <h2 id="accesos-titulo" class="sr-only">Accesos rápidos</h2>
+    <ul class="contenedor grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-revelar>
+      {
+        accesos.map(({ href, titulo, texto, Icono }) => (
+          <li data-revelar-hijo>
+            <a
+              href={href}
+              class="acceso group flex h-full min-h-32 flex-col justify-between gap-6 rounded-[var(--radius-tarjeta)] bg-superficie p-6 text-texto no-underline shadow-[0_10px_30px_-18px_rgb(30_42_11/0.5)]"
+            >
+              <span class="flex items-center justify-between">
+                <span class="grid h-12 w-12 place-items-center rounded-full bg-superficie-2 text-accion">
+                  <Icono size={24} aria-hidden="true" />
+                </span>
+                <ArrowRight size={22} aria-hidden="true" class="flecha text-texto-2" />
+              </span>
+              <span>
+                <span class="font-display block text-[1.3rem] font-bold">{titulo}</span>
+                <span class="mt-1 block text-[0.95rem] leading-snug text-texto-2">{texto}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <Cifras />
+</BaseLayout>
+
+<style>
+  .acceso {
+    transition:
+      transform 250ms var(--ease-salida),
+      box-shadow 250ms var(--ease-salida);
+  }
+  .acceso:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgb(30 42 11 / 0.55);
+  }
+  .acceso .flecha {
+    transition: transform 250ms var(--ease-salida);
+  }
+  .acceso:hover .flecha {
+    transform: translateX(4px);
+    color: var(--accion);
+  }
+</style>
+
+<script>
+  import { animate, stagger } from 'animejs';
+  import { hayMovimiento, levantarSilueta } from '../../scripts/movimiento';
+
+  if (hayMovimiento()) {
+    const tl = levantarSilueta(document.querySelector('.hero-silueta'), { retraso: 250 });
+    animate('.hero-sub, .hero-ctas > *', {
+      opacity: [0, 1],
+      translateY: [18, 0],
+      filter: ['blur(4px)', 'blur(0px)'],
+      duration: 900,
+      delay: stagger(90, { start: 550 }),
+      ease: 'outExpo',
+    });
+    tl?.play();
+  }
+</script>

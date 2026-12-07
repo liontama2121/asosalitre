@@ -1,0 +1,91 @@
+---
+import { Plus, Mail, MapPin } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import IconoMarca from '../components/IconoMarca.astro';
+import asociacion from '../content/asociacion.json';
+import sitio from '../content/sitio.json';
+
+const { whatsapp } = asociacion;
+const urlWa = `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(whatsapp.mensajeInicial)}`;
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: sitio.preguntas.map((p) => ({
+    '@type': 'Question',
+    name: p.pregunta,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text:
+        p.respuesta === 'contacto'
+          ? `Escríbenos a ${asociacion.correo}, por WhatsApp al ${whatsapp.visible} o visítanos en la ${asociacion.direccion}.`
+          : p.respuesta,
+    },
+  })),
+};
+---
+
+<BaseLayout titulo="Preguntas frecuentes" descripcion="Respuestas a las preguntas más comunes de los vecinos sobre ASOSALITRE: reportes, grupos de WhatsApp, contacto y afiliación.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faq)} />
+  <CabeceraPagina
+    titulo="Preguntas frecuentes"
+    entradilla="Si no encuentras tu respuesta, abre la Guía Salitre o escríbenos."
+    migas={[{ texto: 'Preguntas frecuentes' }]}
+  />
+
+  <section class="contenedor py-16 md:py-24" aria-label="Preguntas">
+    <div class="max-w-3xl space-y-3" data-revelar>
+      {
+        sitio.preguntas.map((p, i) => (
+          <details class="pregunta tarjeta group" open={i === 0} data-revelar-hijo>
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 md:px-7">
+              <span class="font-display text-[1.12rem] leading-snug font-semibold md:text-[1.2rem]">{p.pregunta}</span>
+              <span class="mas grid h-10 w-10 shrink-0 place-items-center rounded-full bg-superficie-2 text-accion" aria-hidden="true">
+                <Plus size={22} />
+              </span>
+            </summary>
+            <div class="px-5 pb-6 md:px-7">
+              {p.respuesta === 'contacto' ? (
+                <div class="flex flex-wrap gap-3">
+                  <a href={urlWa} target="_blank" rel="noopener" class="btn btn-primario">
+                    <IconoMarca red="whatsapp" size={20} /> WhatsApp {whatsapp.visible}
+                    <span class="sr-only">(se abre en una pestaña nueva)</span>
+                  </a>
+                  <a href={`mailto:${asociacion.correo}`} class="btn btn-secundario">
+                    <Mail size={20} aria-hidden="true" /> Correo
+                  </a>
+                  <a href="/contacto" class="btn btn-secundario">
+                    <MapPin size={20} aria-hidden="true" /> Sede y horario
+                  </a>
+                </div>
+              ) : (
+                <>
+                  <p class="text-[1.05rem] text-texto-2">{p.respuesta}</p>
+                  <div class="mt-4 flex flex-wrap gap-3">
+                    {p.acciones.map((a) => (
+                      <a href={a.href} class="btn btn-secundario !min-h-12">
+                        {a.texto}
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pregunta summary::-webkit-details-marker {
+    display: none;
+  }
+  .mas {
+    transition: transform 300ms var(--ease-salida);
+  }
+  .pregunta[open] .mas {
+    transform: rotate(45deg);
+  }
+</style>

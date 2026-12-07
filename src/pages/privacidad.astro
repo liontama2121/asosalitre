@@ -1,0 +1,75 @@
+---
+import { TriangleAlert } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import asociacion from '../content/asociacion.json';
+import sitio from '../content/sitio.json';
+// TODO: reemplazar por la política oficial de Asosalitre, revisada por la Junta.
+---
+
+<BaseLayout titulo="Tratamiento de datos personales" descripcion="Política de tratamiento de datos personales de ASOSALITRE (Ley 1581 de 2012), aviso de privacidad y cookies.">
+  <CabeceraPagina titulo="Tratamiento de datos personales" entradilla="Cómo cuidamos tus datos, según la Ley 1581 de 2012." migas={[{ texto: 'Privacidad' }]} />
+
+  <article class="contenedor py-16 md:py-24">
+    <p class="mb-10 flex max-w-3xl items-start gap-3 rounded-2xl bg-[#fff6e5] p-5 text-[#5a3600]" role="note">
+      <TriangleAlert size={22} aria-hidden="true" class="mt-0.5 shrink-0" />
+      <span>
+        Plantilla provisional. La asociación tiene su propia política de tratamiento de datos; este texto se reemplazará
+        por la versión oficial revisada por la Junta. Versión: {sitio.politicaVersion}.
+      </span>
+    </p>
+
+    <div class="legal medida space-y-8">
+      <section>
+        <h2>Responsable del tratamiento</h2>
+        <p>{asociacion.nombreLegal}, NIT {asociacion.nit}. {asociacion.direccion}. Correo: {asociacion.correo}.</p>
+      </section>
+      <section>
+        <h2>Qué datos recogemos</h2>
+        <p>
+          Los que tú nos das en los formularios del sitio: nombre, conjunto, torre y apartamento, celular, correo y el
+          contenido de tus mensajes o reportes. No pedimos datos sensibles.
+        </p>
+      </section>
+      <section>
+        <h2>Para qué los usamos</h2>
+        <p>
+          Para atender tus solicitudes y reportes, gestionar inscripciones a eventos y a los grupos institucionales de
+          WhatsApp, permitirte votar en encuestas y enviarte información de la asociación que hayas pedido.
+        </p>
+      </section>
+      <section>
+        <h2>Tus derechos</h2>
+        <p>
+          Puedes conocer, actualizar, rectificar y suprimir tus datos, y revocar la autorización en cualquier momento.
+          Desde tu cuenta de vecino puedes descargar o borrar tus datos, o pedirlo al correo {asociacion.correo}.
+        </p>
+      </section>
+      <section>
+        <h2>Autorización</h2>
+        <p>
+          Todos los formularios tienen una casilla de autorización que viene sin marcar. Guardamos la fecha y la versión de
+          esta política que aceptaste.
+        </p>
+      </section>
+      <section>
+        <h2>Cookies</h2>
+        <p>
+          El sitio usa solo lo necesario para funcionar: tu preferencia de tamaño de letra y de modo oscuro se guarda en tu
+          navegador, y la sesión de tu cuenta usa una cookie segura. La analítica de Cloudflare no usa cookies de rastreo.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal :global(h2) {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .legal :global(p) {
+    font-size: 1.06rem;
+    color: var(--texto-2);
+  }
+</style>

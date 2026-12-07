@@ -1,0 +1,106 @@
+---
+import { MapPin, Mail, Clock, Heart } from '@lucide/astro';
+import Skyline from './Skyline.astro';
+import IconoMarca from './IconoMarca.astro';
+import asociacion from '../content/asociacion.json';
+import { grupos } from '../lib/navegacion';
+
+const { horario, redes, whatsapp } = asociacion;
+const urlWhatsapp = `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(whatsapp.mensajeInicial)}`;
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie mt-16" aria-labelledby="pie-titulo">
+  <div class="pointer-events-none -mb-px h-28 md:h-40" data-animar="pie-silueta">
+    <Skyline alto="100%" />
+  </div>
+  <div class="bg-tinta text-niebla">
+    <div class="contenedor grid gap-12 pt-14 pb-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div>
+        <h2 id="pie-titulo" class="text-[1.6rem] text-salitre">{asociacion.lema}</h2>
+        <p class="mt-3 max-w-sm text-[0.92rem] leading-relaxed text-[#c9d3ae]">
+          {asociacion.nombreLegal}. NIT {asociacion.nit}.
+        </p>
+        <ul class="mt-6 space-y-3 text-[0.95rem]">
+          <li class="flex gap-3">
+            <MapPin size={20} class="mt-1 shrink-0 text-salitre" aria-hidden="true" />
+            <span>{asociacion.direccion}</span>
+          </li>
+          <li class="flex gap-3">
+            <Mail size={20} class="mt-1 shrink-0 text-salitre" aria-hidden="true" />
+            <a href={`mailto:${asociacion.correo}`} class="break-all text-niebla underline-offset-4 hover:underline">
+              {asociacion.correo}
+            </a>
+          </li>
+          <li class="flex gap-3">
+            <IconoMarca red="whatsapp" size={20} class="mt-1 shrink-0 text-salitre" />
+            <a href={urlWhatsapp} class="text-niebla underline-offset-4 hover:underline" rel="noopener">
+              WhatsApp {whatsapp.visible}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="flex items-center gap-2 text-[1.05rem] text-salitre">
+          <Clock size={20} aria-hidden="true" /> Horario de atención
+        </h2>
+        <p class="mt-3 text-[0.95rem] font-medium">{horario.dias}</p>
+        <ul class="mt-1 text-[0.95rem]">
+          {horario.franjas.map((f) => <li>{f}</li>)}
+        </ul>
+        <p class="mt-3 text-[0.85rem] leading-relaxed text-[#c9d3ae]">{horario.festivo}</p>
+        <p class="mt-2 text-[0.85rem] leading-relaxed text-[#c9d3ae]">{horario.nota}</p>
+      </div>
+
+      {
+        grupos.slice(0, 2).map((g) => (
+          <nav aria-label={g.titulo}>
+            <h2 class="text-[1.05rem] text-salitre">{g.titulo}</h2>
+            <ul class="mt-3 space-y-1">
+              {g.enlaces.map((e) => (
+                <li>
+                  <a href={e.href} class="inline-flex min-h-10 items-center text-[0.95rem] text-niebla underline-offset-4 hover:underline">
+                    {e.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="contenedor flex flex-col gap-6 border-t border-white/10 py-8 md:flex-row md:items-center md:justify-between">
+      <ul class="flex gap-2" aria-label="Redes sociales">
+        {
+          redes.map((r) => (
+            <li>
+              <a
+                href={r.url}
+                class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/8 text-niebla transition-colors hover:bg-salitre hover:text-tinta"
+                aria-label={`${r.nombre}: ${r.usuario}`}
+                rel="noopener"
+              >
+                <IconoMarca red={r.red as 'facebook' | 'instagram' | 'x'} size={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="flex flex-col gap-2 text-[0.85rem] text-[#c9d3ae] md:items-end">
+        <p class="flex flex-wrap gap-x-5 gap-y-1">
+          <a href="/privacidad" class="underline-offset-4 hover:underline">Tratamiento de datos</a>
+          <a href="/terminos" class="underline-offset-4 hover:underline">Términos de uso</a>
+          <a href="/preguntas" class="underline-offset-4 hover:underline">Preguntas frecuentes</a>
+        </p>
+        <p>
+          © {anio} ASOSALITRE ·
+          <span class="inline-flex items-center gap-1">
+            Hecho con <Heart size={14} class="inline text-salitre" aria-label="amor" fill="currentColor" /> por JuanCode
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

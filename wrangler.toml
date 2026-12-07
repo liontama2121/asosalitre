@@ -1,0 +1,24 @@
+name = "asosalitre-web"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+# Base de datos (D1). Crear con: npx wrangler d1 create asosalitre-db
+# y reemplazar database_id por el que devuelva el comando.
+[[d1_databases]]
+binding = "DB"
+database_name = "asosalitre-db"
+database_id = "TODO-reemplazar-con-id-de-d1"
+migrations_dir = "migrations"
+
+# Archivos (R2): fotos, PDF del periódico, documentos de transparencia.
+# Crear con: npx wrangler r2 bucket create asosalitre-files
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "asosalitre-files"
+
+# TURNSTILE_SECRET es un secreto: NO va en este archivo.
+#   Producción: npx wrangler pages secret put TURNSTILE_SECRET
+#   Local:      crear .dev.vars con TURNSTILE_SECRET=1x0000000000000000000000000000000AA (clave de prueba)
+[vars]
+TURNSTILE_SITE_KEY = "1x00000000000000000000AA"

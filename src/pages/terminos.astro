@@ -1,0 +1,36 @@
+---
+import { TriangleAlert } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import asociacion from '../content/asociacion.json';
+// TODO: revisar con la Junta.
+---
+
+<BaseLayout titulo="Términos de uso" descripcion="Términos de uso del sitio web de ASOSALITRE.">
+  <CabeceraPagina titulo="Términos de uso" migas={[{ texto: 'Términos de uso' }]} />
+  <article class="contenedor py-16 md:py-24">
+    <p class="mb-10 flex max-w-3xl items-start gap-3 rounded-2xl bg-[#fff6e5] p-5 text-[#5a3600]" role="note">
+      <TriangleAlert size={22} aria-hidden="true" class="mt-0.5 shrink-0" />
+      <span>Texto provisional, pendiente de revisión por la Junta.</span>
+    </p>
+    <div class="legal medida space-y-8">
+      <section>
+        <h2>Sobre este sitio</h2>
+        <p>Este es el sitio oficial de {asociacion.nombreLegal}. Su contenido es informativo y comunitario.</p>
+      </section>
+      <section>
+        <h2>Comentarios y participación</h2>
+        <p>Los comentarios en el periódico son de vecinos con cuenta verificada y la gerencia los revisa antes de publicarlos. No se publican mensajes ofensivos, con datos personales de terceros o publicidad.</p>
+      </section>
+      <section>
+        <h2>Contenidos</h2>
+        <p>Los textos e imágenes pertenecen a ASOSALITRE o a sus autores. El plano del sector usa datos de © colaboradores de OpenStreetMap (licencia ODbL).</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal :global(h2) { font-size: 1.4rem; margin-bottom: 0.6rem; }
+  .legal :global(p) { font-size: 1.06rem; color: var(--texto-2); }
+</style>

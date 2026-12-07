@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AvisoMuestra from '../../components/AvisoMuestra.astro';
+import PortadaPeriodico from '../../components/periodico/PortadaPeriodico.astro';
+import EdicionPeriodico from '../../components/periodico/EdicionPeriodico.astro';
+---
+
+<BaseLayout
+  titulo="Periódico Ciudad Salitre"
+  descripcion="Periódico Ciudad Salitre: el periódico comunitario de ASOSALITRE desde 1993. Bimestral y virtual, con noticias de Ciudad Salitre Occidental."
+>
+  <AvisoMuestra />
+  <div class="mt-5"><PortadaPeriodico /></div>
+  <EdicionPeriodico />
+</BaseLayout>

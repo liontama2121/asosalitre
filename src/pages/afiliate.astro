@@ -1,0 +1,135 @@
+---
+import { Send } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Autorizacion from '../components/Autorizacion.astro';
+import EstadoFormulario from '../components/EstadoFormulario.astro';
+import sitio from '../content/sitio.json';
+import { icono } from '../lib/iconos';
+
+const { beneficios, pasos, mostrarCuota, cuota } = sitio.afiliacion;
+---
+
+<BaseLayout
+  titulo="Afilia tu conjunto"
+  descripcion="Beneficios y pasos para afiliar tu conjunto residencial a ASOSALITRE, la asociación de copropiedades de Ciudad Salitre Occidental."
+>
+  <CabeceraPagina
+    titulo="Afilia tu conjunto"
+    entradilla="Con la afiliación, tu copropiedad cuenta con un equipo que gestiona sus solicitudes y la representa ante las autoridades."
+    migas={[{ texto: 'Afíliate' }]}
+  />
+
+  <section class="contenedor py-16 md:py-24" aria-labelledby="beneficios-titulo">
+    <h2 id="beneficios-titulo" class="text-[1.9rem] md:text-[2.4rem]" data-titular>Beneficios</h2>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-revelar>
+      {
+        beneficios.map((b) => {
+          const Icono = icono(b.icono);
+          return (
+            <li class="tarjeta flex flex-col gap-4 p-6" data-revelar-hijo>
+              <span class="grid h-12 w-12 place-items-center rounded-xl bg-[var(--verde-salitre)] text-tinta" aria-hidden="true">
+                <Icono size={24} />
+              </span>
+              <p class="text-[0.98rem]">{b.texto}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="diario py-16 md:py-24" aria-labelledby="pasos-titulo">
+    <div class="contenedor grid gap-12 lg:grid-cols-[1fr_1fr]">
+      <div>
+        <div class="filete-doble mb-5"></div>
+        <h2 id="pasos-titulo" class="text-[1.9rem] md:text-[2.4rem]" data-titular>Pasos para afiliarse</h2>
+        <ol class="pasos mt-8 space-y-5" data-revelar>
+          {pasos.map((p) => <li data-revelar-hijo>{p}</li>)}
+        </ol>
+        {
+          mostrarCuota && (
+            <p class="tarjeta mt-8 p-5">
+              <strong>Cuota de afiliación:</strong> {cuota}
+            </p>
+          )
+        }
+      </div>
+
+      <div>
+        <div class="filete-doble mb-5"></div>
+        <h2 class="text-[1.9rem] md:text-[2.4rem]">Solicita la afiliación</h2>
+        <p class="mt-3 text-texto-2">La gerencia te contacta para agendar la presentación.</p>
+        <form class="tarjeta mt-6 grid gap-5 p-6 md:p-8" action="/api/afiliacion" method="post" data-formulario data-sin-servidor>
+          <div class="campo">
+            <label for="af-conjunto">Nombre del conjunto</label>
+            <input id="af-conjunto" name="conjunto" class="entrada" required autocomplete="organization" />
+          </div>
+          <div class="campo">
+            <label for="af-direccion">Dirección</label>
+            <input id="af-direccion" name="direccion" class="entrada" required autocomplete="street-address" />
+          </div>
+          <div class="campo">
+            <label for="af-unidades">Número de unidades</label>
+            <input id="af-unidades" name="unidades" class="entrada" type="number" min="1" inputmode="numeric" required />
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="campo">
+              <label for="af-nombre">Nombre del contacto</label>
+              <input id="af-nombre" name="nombre" class="entrada" required autocomplete="name" />
+            </div>
+            <div class="campo">
+              <label for="af-cargo">Cargo</label>
+              <input id="af-cargo" name="cargo" class="entrada" required placeholder="Ej.: administrador" />
+            </div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="campo">
+              <label for="af-celular">Celular</label>
+              <input id="af-celular" name="celular" class="entrada" type="tel" inputmode="tel" pattern="[0-9 ]{10,13}" required autocomplete="tel" />
+              <p class="ayuda">10 dígitos, sin indicativo.</p>
+            </div>
+            <div class="campo">
+              <label for="af-correo">Correo</label>
+              <input id="af-correo" name="correo" class="entrada" type="email" required autocomplete="email" />
+            </div>
+          </div>
+          <Autorizacion id="af-autorizacion" />
+          <EstadoFormulario />
+          <button type="submit" class="btn btn-primario justify-self-start"><Send size={20} aria-hidden="true" /> Enviar solicitud</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pasos {
+    counter-reset: paso;
+  }
+  .pasos li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    align-items: center;
+    font-size: 1.05rem;
+  }
+  .pasos li::before {
+    content: counter(paso);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--verde-texto);
+    color: var(--verde-salitre);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  :global([data-theme='dark']) .pasos li::before {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+</style>

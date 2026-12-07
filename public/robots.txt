@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /propuestas
+Allow: /
+
+Sitemap: https://asosalitre.com/sitemap-index.xml

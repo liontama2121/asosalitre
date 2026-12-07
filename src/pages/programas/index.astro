@@ -1,0 +1,129 @@
+---
+import { ArrowRight, Hammer, Clock } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import Skyline from '../../components/Skyline.astro';
+import data from '../../content/programas.json';
+import { icono } from '../../lib/iconos';
+---
+
+<BaseLayout
+  titulo="Programas"
+  descripcion="Programas de ASOSALITRE para Ciudad Salitre Occidental: Respuestas por lo Nuestro, PESA, Salitre Emprende, ATENTOS y PICA."
+>
+  <CabeceraPagina
+    titulo="Programas"
+    entradilla="Lo que hacemos por el sector, organizado en programas con responsables y formas claras de participar."
+    migas={[{ texto: 'Programas' }]}
+  />
+
+  <section class="contenedor py-16 md:py-24" aria-label="Programas activos">
+    <ul class="space-y-5" data-revelar>
+      {
+        data.programas.map((p, i) => {
+          const Icono = icono(p.icono);
+          return (
+            <li data-revelar-hijo>
+              <a
+                href={`/programas/${p.slug}`}
+                class:list={['programa-fila tarjeta group grid items-center gap-5 p-6 md:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:gap-8 md:p-8', i === 0 && 'programa-destacado']}
+              >
+                <span class="icono grid h-16 w-16 place-items-center rounded-2xl">
+                  <Icono size={30} aria-hidden="true" />
+                </span>
+                <span>
+                  <span class="font-display block text-[1.35rem] leading-tight font-bold md:text-[1.6rem]">{p.nombre}</span>
+                  <span class="mt-2 block text-texto-2">{p.resumen}</span>
+                  {p.dato && (
+                    <span class="font-display mt-2 block font-semibold text-accion">
+                      {p.dato.valor} {p.dato.texto}
+                    </span>
+                  )}
+                </span>
+                <span class="ver inline-flex items-center gap-2 font-display font-semibold text-accion">
+                  Conocer <ArrowRight size={20} aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="diario py-16 md:py-24" aria-label="En desarrollo y próximamente">
+    <div class="contenedor grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <div class="filete-doble mb-5"></div>
+        <h2 class="text-[1.7rem] md:text-[2.1rem]">En desarrollo</h2>
+        {
+          data.enDesarrollo.map((p) => (
+            <div class="tarjeta relative mt-6 overflow-hidden p-6 pb-24">
+              <p class="inline-flex items-center gap-2 text-[0.88rem] font-semibold text-atencion">
+                <Hammer size={18} aria-hidden="true" /> En desarrollo
+              </p>
+              <h3 class="mt-2 text-[1.35rem]">{p.nombre}</h3>
+              <p class="mt-2 text-texto-2">{p.texto}</p>
+              <div class="absolute inset-x-0 bottom-0 h-20" aria-hidden="true">
+                <Skyline alto="100%" />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div>
+        <div class="filete-doble mb-5"></div>
+        <h2 class="text-[1.7rem] md:text-[2.1rem]">Próximamente</h2>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-3">
+          {
+            data.proximamente.map((p) => (
+              <li class="proximo rounded-[var(--radius-tarjeta)] p-5">
+                <p class="inline-flex items-center gap-2 text-[0.85rem] font-semibold">
+                  <Clock size={16} aria-hidden="true" /> Próximamente
+                </p>
+                <h3 class="mt-2 text-[1.1rem] leading-tight">{p.nombre}</h3>
+                <p class="mt-1 text-[0.92rem]">{p.texto}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <p class="contenedor mt-10 text-[0.92rem] text-texto-2">{data.nota}</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .programa-fila {
+    text-decoration: none;
+    color: var(--texto);
+    transition:
+      transform 300ms var(--ease-salida),
+      box-shadow 300ms var(--ease-salida);
+  }
+  .programa-fila:hover {
+    transform: translateX(6px);
+  }
+  .programa-fila .icono {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .programa-fila .ver {
+    transition: transform 300ms var(--ease-salida);
+  }
+  .programa-fila:hover .ver {
+    transform: translateX(4px);
+  }
+  /* Tarjetas atenuadas: aún sin página propia. */
+  .proximo {
+    background: transparent;
+    color: var(--texto-2);
+    box-shadow: inset 0 0 0 1.5px var(--linea);
+    border: 1.5px dashed transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .programa-fila:hover {
+      transform: none;
+    }
+  }
+</style>

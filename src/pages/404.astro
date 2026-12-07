@@ -1,0 +1,26 @@
+---
+import { House, Newspaper, Signpost } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Skyline from '../components/Skyline.astro';
+---
+
+<BaseLayout titulo="Página no encontrada" descripcion="La página que buscas no existe." noIndex>
+  <section class="diario relative isolate overflow-hidden">
+    <div class="contenedor pt-16 pb-48 md:pt-24 md:pb-64">
+      <p class="font-display text-[5rem] leading-none font-bold text-accion md:text-[7rem]" aria-hidden="true">404</p>
+      <h1 class="mt-4 max-w-[18ch] text-[2.2rem] leading-tight md:text-[3rem]">Esta calle no aparece en el plano</h1>
+      <p class="medida mt-4 text-[1.1rem] text-texto-2">La página que buscas no existe o cambió de dirección. Te ayudamos a llegar.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/" class="btn btn-primario"><House size={20} aria-hidden="true" /> Ir al inicio</a>
+        <a href="/periodico" class="btn btn-secundario"><Newspaper size={20} aria-hidden="true" /> Leer el periódico</a>
+        <a href="/preguntas" class="btn btn-secundario"><Signpost size={20} aria-hidden="true" /> Preguntas frecuentes</a>
+      </div>
+    </div>
+    <div class="silueta-404 absolute inset-x-0 bottom-0 -z-10 h-40 md:h-56" aria-hidden="true"><Skyline alto="100%" ventanas /></div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { hayMovimiento, levantarSilueta } from '../scripts/movimiento';
+  if (hayMovimiento()) levantarSilueta(document.querySelector('.silueta-404'), { retraso: 200 });
+</script>

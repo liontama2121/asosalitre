@@ -1,0 +1,242 @@
+---
+import { Image } from 'astro:assets';
+import { Menu, X, Search, Moon, Sun, Megaphone } from '@lucide/astro';
+import logo from '../assets/logo-asosalitre.png';
+import { navPrincipal, grupos } from '../lib/navegacion';
+
+const actual = Astro.url.pathname;
+const activo = (href: string) => actual === href || actual.startsWith(href + '/');
+---
+
+<header class="encabezado sticky top-0 z-30 border-b border-linea bg-fondo/92 backdrop-blur-md">
+  <div class="contenedor flex h-[4.25rem] items-center gap-2 lg:h-[4.75rem]">
+    <a href="/" class="mr-auto shrink-0 rounded-lg" aria-label="ASOSALITRE, ir al inicio">
+      <Image
+        src={logo}
+        alt=""
+        width={130}
+        height={65}
+        widths={[110, 130, 260]}
+        sizes="130px"
+        format="webp"
+        loading="eager"
+        class="h-[2.75rem] w-auto lg:h-[3.25rem]"
+      />
+    </a>
+
+    <nav aria-label="Principal" class="nav-escritorio hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {
+          navPrincipal.map((e) => (
+            <li>
+              <a
+                href={e.href}
+                aria-current={activo(e.href) ? 'page' : undefined}
+                class="nav-link font-display inline-flex min-h-12 items-center rounded-full px-3.5 text-[0.92rem] font-semibold text-texto no-underline hover:bg-superficie-2"
+              >
+                {e.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a href="/reporta" class="btn btn-primario ml-2 hidden !min-h-11 !px-4 !text-[0.9rem] md:inline-flex">
+      <Megaphone size={18} aria-hidden="true" />
+      Reporta
+    </a>
+
+    <div class="flex items-center gap-0.5 md:ml-1">
+      <button
+        type="button"
+        class="icono-btn font-display text-[1.05rem] font-bold"
+        data-accion="letra"
+        aria-pressed="false"
+        aria-label="Letra más grande"
+        title="Letra más grande"
+      >
+        A+
+      </button>
+      <button
+        type="button"
+        class="icono-btn"
+        data-accion="tema"
+        aria-pressed="false"
+        aria-label="Modo oscuro"
+        title="Modo oscuro"
+      >
+        <Moon size={22} class="icono-luna" aria-hidden="true" />
+        <Sun size={22} class="icono-sol hidden" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="icono-btn hidden md:inline-flex"
+        data-accion="buscar"
+        aria-label="Buscar en el sitio"
+        title="Buscar"
+        aria-controls="menu-amplio"
+      >
+        <Search size={22} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="btn btn-secundario ml-1 !min-h-11 !gap-2 !px-3.5 !text-[0.9rem]"
+        data-accion="menu"
+        aria-expanded="false"
+        aria-controls="menu-amplio"
+      >
+        <Menu size={20} aria-hidden="true" class="icono-abrir" />
+        <X size={20} aria-hidden="true" class="icono-cerrar hidden" />
+        <span>Menú</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-amplio" class="menu-amplio border-t border-linea bg-fondo" hidden>
+    <div class="contenedor max-h-[calc(100dvh-4.25rem)] overflow-y-auto py-6 lg:py-10">
+      <form action="/buscar" method="get" role="search" class="mb-8 max-w-2xl">
+        <label for="buscar-sitio" class="font-display mb-2 block font-semibold">
+          Buscar noticias, programas, documentos y emprendimientos
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="buscar-sitio"
+            name="q"
+            type="search"
+            autocomplete="off"
+            class="min-h-12 w-full rounded-[var(--radius-control)] border-2 border-texto-2/40 bg-superficie px-4 text-texto placeholder:text-texto-2 focus:border-accion"
+            placeholder="Ej.: seguridad, Salitre Emprende"
+          />
+          <button class="btn btn-primario shrink-0" type="submit">
+            <Search size={20} aria-hidden="true" />
+            <span class="sr-only md:not-sr-only">Buscar</span>
+          </button>
+        </div>
+      </form>
+
+      <nav aria-label="Todas las secciones" class="grid gap-8 md:grid-cols-3">
+        {
+          grupos.map((g) => (
+            <div class="menu-grupo">
+              <h2 class="mb-2 text-[0.95rem] text-texto-2">{g.titulo}</h2>
+              <ul class="space-y-0.5">
+                {g.enlaces.map((e) => (
+                  <li>
+                    <a
+                      href={e.href}
+                      aria-current={activo(e.href) ? 'page' : undefined}
+                      class="font-display -mx-3 flex min-h-12 items-center rounded-xl px-3 text-[1.15rem] font-semibold text-texto no-underline hover:bg-superficie-2"
+                    >
+                      {e.texto}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav-link[aria-current='page'] {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .menu-amplio a[aria-current='page'] {
+    box-shadow: inset 0 0 0 2px var(--marca-2);
+  }
+  /* Con letra grande la barra no cabe: se usa solo el menú amplio. */
+  @media (max-width: 95.99rem) {
+    :global(html[data-letra='grande']) .nav-escritorio {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { animate, stagger } from 'animejs';
+
+  const raiz = document.documentElement;
+  const btnLetra = document.querySelector<HTMLButtonElement>('[data-accion="letra"]')!;
+  const btnTema = document.querySelector<HTMLButtonElement>('[data-accion="tema"]')!;
+  const btnMenu = document.querySelector<HTMLButtonElement>('[data-accion="menu"]')!;
+  const btnBuscar = document.querySelector<HTMLButtonElement>('[data-accion="buscar"]');
+  const panel = document.getElementById('menu-amplio')!;
+  const movimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const guardar = (k: string, v: string) => {
+    try {
+      localStorage.setItem(k, v);
+    } catch {}
+  };
+
+  // ---- Letra grande ----
+  const pintarLetra = () => {
+    const on = raiz.dataset.letra === 'grande';
+    btnLetra.setAttribute('aria-pressed', String(on));
+    btnLetra.setAttribute('aria-label', on ? 'Volver a letra normal' : 'Letra más grande');
+    btnLetra.title = btnLetra.getAttribute('aria-label')!;
+  };
+  btnLetra.addEventListener('click', () => {
+    const on = raiz.dataset.letra !== 'grande';
+    if (on) raiz.dataset.letra = 'grande';
+    else delete raiz.dataset.letra;
+    guardar('asosalitre-letra', on ? 'grande' : 'normal');
+    pintarLetra();
+  });
+  pintarLetra();
+
+  // ---- Modo oscuro ----
+  const pintarTema = () => {
+    const oscuro = raiz.dataset.theme === 'dark';
+    btnTema.setAttribute('aria-pressed', String(oscuro));
+    btnTema.setAttribute('aria-label', oscuro ? 'Usar modo claro' : 'Usar modo oscuro');
+    btnTema.title = btnTema.getAttribute('aria-label')!;
+    btnTema.querySelector('.icono-luna')?.classList.toggle('hidden', oscuro);
+    btnTema.querySelector('.icono-sol')?.classList.toggle('hidden', !oscuro);
+  };
+  btnTema.addEventListener('click', () => {
+    const oscuro = raiz.dataset.theme !== 'dark';
+    raiz.dataset.theme = oscuro ? 'dark' : 'light';
+    guardar('asosalitre-tema', raiz.dataset.theme);
+    pintarTema();
+  });
+  pintarTema();
+
+  // ---- Menú amplio ----
+  const abrir = (enfocarBusqueda = false) => {
+    panel.hidden = false;
+    btnMenu.setAttribute('aria-expanded', 'true');
+    btnMenu.querySelector('.icono-abrir')?.classList.add('hidden');
+    btnMenu.querySelector('.icono-cerrar')?.classList.remove('hidden');
+    btnMenu.querySelector('span')!.textContent = 'Cerrar';
+    if (movimiento) {
+      animate(panel, { opacity: [0, 1], translateY: [-12, 0], duration: 320, ease: 'outExpo' });
+      animate(panel.querySelectorAll('.menu-grupo li'), {
+        opacity: [0, 1],
+        translateY: [10, 0],
+        delay: stagger(22, { start: 60 }),
+        duration: 420,
+        ease: 'outExpo',
+      });
+    }
+    if (enfocarBusqueda) panel.querySelector<HTMLInputElement>('#buscar-sitio')?.focus();
+  };
+  const cerrar = (devolverFoco = true) => {
+    panel.hidden = true;
+    btnMenu.setAttribute('aria-expanded', 'false');
+    btnMenu.querySelector('.icono-abrir')?.classList.remove('hidden');
+    btnMenu.querySelector('.icono-cerrar')?.classList.add('hidden');
+    btnMenu.querySelector('span')!.textContent = 'Menú';
+    if (devolverFoco) btnMenu.focus();
+  };
+  btnMenu.addEventListener('click', () => (panel.hidden ? abrir() : cerrar()));
+  btnBuscar?.addEventListener('click', () => abrir(true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) cerrar();
+  });
+</script>

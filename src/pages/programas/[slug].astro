@@ -1,0 +1,114 @@
+---
+import { ArrowRight, Users, ListChecks, HandHelping } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import data from '../../content/programas.json';
+import { icono } from '../../lib/iconos';
+
+export function getStaticPaths() {
+  return data.programas.map((p) => ({ params: { slug: p.slug }, props: { programa: p } }));
+}
+
+const { programa: p } = Astro.props as { programa: (typeof data.programas)[number] };
+const Icono = icono(p.icono);
+const otros = data.programas.filter((x) => x.slug !== p.slug);
+---
+
+<BaseLayout titulo={p.nombre} descripcion={`${p.nombre}: ${p.resumen} Programa de ASOSALITRE en Ciudad Salitre Occidental.`}>
+  <CabeceraPagina titulo={p.nombre} entradilla={p.deQueSeTrata} migas={[{ texto: 'Programas', href: '/programas' }, { texto: p.nombre }]}>
+    <div class="mt-7 flex flex-wrap items-center gap-4">
+      <span class="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--verde-salitre)] text-tinta" aria-hidden="true">
+        <Icono size={28} />
+      </span>
+      {
+        p.dato && (
+          <p class="font-display text-[1.2rem] font-bold">
+            <span class="text-[2rem] text-accion">{p.dato.valor}</span> {p.dato.texto}
+          </p>
+        )
+      }
+    </div>
+  </CabeceraPagina>
+
+  <div class="contenedor grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+    <div class="space-y-14">
+      {
+        p.lineas && (
+          <section aria-labelledby="lineas-titulo">
+            <h2 id="lineas-titulo" class="text-[1.7rem] md:text-[2.1rem]" data-titular>
+              Cinco líneas de trabajo
+            </h2>
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2" data-revelar>
+              {p.lineas.map((l, i) => (
+                <li class:list={['tarjeta p-6', i === p.lineas!.length - 1 && p.lineas!.length % 2 === 1 && 'sm:col-span-2']} data-revelar-hijo>
+                  <h3 class="text-[1.2rem]">{l.nombre}</h3>
+                  <p class="mt-2 text-texto-2">{l.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        p.actividades && (
+          <section aria-labelledby="actividades-titulo">
+            <h2 id="actividades-titulo" class="flex items-center gap-3 text-[1.7rem] md:text-[2.1rem]" data-titular>
+              Actividades
+            </h2>
+            <ul class="mt-6 space-y-3" data-revelar>
+              {p.actividades.map((a) => (
+                <li class="flex items-start gap-3 rounded-2xl bg-superficie p-4" data-revelar-hijo>
+                  <ListChecks size={22} aria-hidden="true" class="mt-0.5 shrink-0 text-accion" />
+                  <span>{a}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="space-y-4 lg:sticky lg:top-28 lg:self-start" aria-label="Participa">
+      <div class="tarjeta p-6">
+        <h2 class="flex items-center gap-2 text-[1.15rem]"><Users size={22} aria-hidden="true" class="text-accion" /> Responsables</h2>
+        <p class="mt-2 text-[0.98rem] text-texto-2">{p.responsables}</p>
+      </div>
+      <div class="rounded-[var(--radius-tarjeta)] bg-tinta p-6 text-niebla">
+        <h2 class="flex items-center gap-2 text-[1.15rem] text-[var(--verde-salitre)]">
+          <HandHelping size={22} aria-hidden="true" /> Cómo participar
+        </h2>
+        <p class="mt-2 text-[0.98rem] text-[#d9e3b8]">{p.comoParticipar}</p>
+        <a href={p.cta.href} class="btn btn-marca mt-5 w-full !whitespace-normal text-center">{p.cta.texto}</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="diario py-14 md:py-20" aria-labelledby="otros-titulo">
+    <div class="contenedor">
+      <div class="filete-doble mb-5"></div>
+      <h2 id="otros-titulo" class="text-[1.5rem] md:text-[1.9rem]">Otros programas</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          otros.map((o) => (
+            <li>
+              <a href={`/programas/${o.slug}`} class="otro tarjeta flex h-full items-center justify-between gap-3 p-5 font-display font-semibold text-texto no-underline">
+                {o.nombre}
+                <ArrowRight size={18} aria-hidden="true" class="shrink-0 text-accion" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .otro {
+    transition: transform 250ms var(--ease-salida);
+  }
+  .otro:hover {
+    transform: translateY(-3px);
+  }
+</style>

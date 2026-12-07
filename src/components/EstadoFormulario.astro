@@ -1,0 +1,12 @@
+---
+/** Mensaje que aparece al enviar mientras el servidor no está conectado (fase 3). */
+import { Info } from '@lucide/astro';
+---
+
+<div data-estado hidden tabindex="-1" role="status" class="flex items-start gap-3 rounded-2xl bg-[#fff6e5] p-4 text-[0.95rem] text-[#5a3600] outline-none">
+  <Info size={20} aria-hidden="true" class="mt-0.5 shrink-0" />
+  <p>
+    Tus datos están completos. Este formulario es una vista previa: el envío se activa cuando conectemos el
+    servidor. Mientras tanto, escríbenos por WhatsApp o al correo de la gerencia.
+  </p>
+</div>

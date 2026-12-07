@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+import AvisoMuestra from '../../components/AvisoMuestra.astro';
+import PortadaPeriodico from '../../components/periodico/PortadaPeriodico.astro';
+import EdicionPeriodico from '../../components/periodico/EdicionPeriodico.astro';
+---
+
+<BaseLayout titulo="Propuesta Periódico 3" descripcion="Propuesta de diseño del Periódico Ciudad Salitre." noIndex>
+  <PropuestaBarra actual="/propuestas/periodico-3" />
+  <AvisoMuestra />
+  <div class="mt-5"><PortadaPeriodico /></div>
+  <EdicionPeriodico />
+</BaseLayout>

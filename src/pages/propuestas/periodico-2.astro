@@ -1,0 +1,288 @@
+---
+import { ArrowRight, ChevronLeft, ChevronRight, Inbox, FileText, Clock } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+import AvisoMuestra from '../../components/AvisoMuestra.astro';
+import IlustracionNota from '../../components/IlustracionNota.astro';
+import Skyline from '../../components/Skyline.astro';
+import IconoMarca from '../../components/IconoMarca.astro';
+import { secciones, muestra, seccion as buscarSeccion } from '../../lib/periodico';
+
+const historias = muestra.slice(0, 6);
+const tonos = ['tinta', 'salitre', 'niebla', 'tinta', 'salitre', 'niebla'] as const;
+const compartir = (titular: string) =>
+  `https://wa.me/?text=${encodeURIComponent(`${titular} · Periódico Ciudad Salitre https://asosalitre.com/periodico`)}`;
+---
+
+<BaseLayout titulo="Propuesta Periódico 2" descripcion="Propuesta de diseño del Periódico Ciudad Salitre." noIndex>
+  <PropuestaBarra actual="/propuestas/periodico-2" />
+  <AvisoMuestra />
+
+  <header class="contenedor flex flex-wrap items-end justify-between gap-4 pt-8 md:pt-12">
+    <div>
+      <h1 class="text-[2.2rem] leading-none tracking-[-0.04em] md:text-[3.4rem]" data-titular="ya">Periódico Ciudad Salitre</h1>
+      <p class="mt-3 text-texto-2">Edición 3 · bimestral y virtual</p>
+    </div>
+    <div class="flex gap-2" aria-label="Mover historias">
+      <button type="button" class="icono-btn bg-superficie-2" data-historias="-1" aria-label="Historias anteriores">
+        <ChevronLeft size={24} aria-hidden="true" />
+      </button>
+      <button type="button" class="icono-btn bg-superficie-2" data-historias="1" aria-label="Historias siguientes">
+        <ChevronRight size={24} aria-hidden="true" />
+      </button>
+    </div>
+  </header>
+
+  <!-- Historias de la edición -->
+  <section aria-labelledby="historias-titulo" class="mt-6">
+    <h2 id="historias-titulo" class="sr-only">Lo más importante de la edición</h2>
+    <ul class="historias contenedor flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 [scrollbar-width:thin]">
+      {
+        historias.map((n, i) => {
+          const { Icono, nombre } = buscarSeccion(n.seccion);
+          return (
+            <li class="historia-item shrink-0 snap-start">
+              <a href="#" class:list={['historia', `historia-${tonos[i]}`]}>
+                <span class="flex items-center gap-2 text-[0.85rem] font-semibold">
+                  <span class="historia-icono grid h-9 w-9 place-items-center rounded-full">
+                    <Icono size={18} aria-hidden="true" />
+                  </span>
+                  {nombre}
+                </span>
+                <span class="font-display mt-auto text-[1.35rem] leading-[1.12] font-bold tracking-[-0.02em]">{n.titular}</span>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-[0.9rem] font-semibold">
+                  Leer <ArrowRight size={18} aria-hidden="true" />
+                </span>
+                <span class="absolute inset-x-0 bottom-0 -z-10 h-24 opacity-90" aria-hidden="true">
+                  <Skyline alto="100%" tono={tonos[i] === 'salitre' ? 'sobre-marca' : 'marca'} />
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <div class="contenedor mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <section aria-labelledby="feed-titulo">
+      <h2 id="feed-titulo" class="text-[1.6rem]">Todas las notas</h2>
+
+      <div class="filtros mt-4 flex flex-wrap gap-2" role="group" aria-label="Filtrar por sección">
+        <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+        {
+          secciones.map(({ slug, nombre, Icono }) => (
+            <button type="button" class="filtro" data-filtro={slug} aria-pressed="false">
+              <Icono size={16} aria-hidden="true" />
+              {nombre}
+            </button>
+          ))
+        }
+      </div>
+      <p class="sr-only" aria-live="polite" data-conteo></p>
+
+      <ul class="feed mt-8 space-y-4">
+        {
+          muestra.map((n) => {
+            const { Icono, nombre } = buscarSeccion(n.seccion);
+            return (
+              <li class="nota" data-seccion={n.seccion}>
+                <article class="grid gap-4 rounded-[var(--radius-tarjeta)] bg-superficie p-4 shadow-[0_8px_24px_-20px_rgb(30_42_11/0.6)] sm:grid-cols-[11rem_1fr] md:p-5">
+                  <div class="overflow-hidden rounded-xl">
+                    <IlustracionNota seccion={n.seccion} proporcion="4/3" tamIcono={28} />
+                  </div>
+                  <div class="flex flex-col">
+                    <p class="flex items-center gap-1.5 text-[0.85rem] font-semibold text-accion">
+                      <Icono size={16} aria-hidden="true" /> {nombre}
+                    </p>
+                    <h3 class="mt-1.5 text-[1.2rem] leading-[1.22]">
+                      <a href="#" class="text-texto no-underline hover:underline">{n.titular}</a>
+                    </h3>
+                    <p class="mt-2 line-clamp-2 text-[0.95rem] text-texto-2">{n.bajada}</p>
+                    <div class="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                      <a href="#" class="btn btn-secundario !min-h-11 !px-4 !text-[0.88rem]">Leer nota</a>
+                      <a
+                        href={compartir(n.titular)}
+                        class="btn !min-h-11 !px-4 !text-[0.88rem] text-accion hover:bg-superficie-2"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        <IconoMarca red="whatsapp" size={18} /> Compartir
+                        <span class="sr-only">por WhatsApp (se abre en una pestaña nueva)</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <div class="vacio mt-8 rounded-[var(--radius-tarjeta)] bg-superficie-2 p-8 text-center" hidden>
+        <Inbox size={36} aria-hidden="true" class="mx-auto text-accion" />
+        <p class="font-display mt-3 text-[1.2rem] font-semibold">
+          Aún no hay notas en <span data-vacio-seccion></span>.
+        </p>
+        <p class="mx-auto mt-2 max-w-md text-texto-2">
+          Vuelve pronto o únete a los grupos institucionales de WhatsApp para enterarte primero.
+        </p>
+        <a href="/whatsapp" class="btn btn-primario mt-5">
+          <IconoMarca red="whatsapp" size={20} /> Unirme a los grupos
+        </a>
+      </div>
+    </section>
+
+    <aside class="space-y-4 lg:sticky lg:top-28 lg:self-start" aria-label="Edición y grupos">
+      <div class="rounded-[var(--radius-tarjeta)] bg-tinta p-6 text-niebla">
+        <p class="font-display text-[1.3rem] leading-tight font-bold">Edición 3 en PDF</p>
+        <p class="mt-2 flex items-center gap-2 text-[0.92rem] text-[#c9d3ae]">
+          <Clock size={18} aria-hidden="true" class="text-salitre" /> En preparación
+        </p>
+        <a href="/periodico/ediciones" class="btn btn-marca mt-5 w-full">
+          <FileText size={20} aria-hidden="true" /> Ver ediciones
+        </a>
+      </div>
+      <div class="rounded-[var(--radius-tarjeta)] bg-superficie-2 p-6">
+        <p class="font-display text-[1.15rem] leading-tight font-bold">El periódico llega por WhatsApp</p>
+        <p class="mt-2 text-[0.95rem] text-texto-2">Inscríbete en los grupos institucionales y recibe cada edición.</p>
+        <a href="/whatsapp" class="btn btn-primario mt-5 w-full">Inscribirme</a>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .historia {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: min(72vw, 15.5rem);
+    aspect-ratio: 9 / 15;
+    padding: 1.15rem 1.15rem 6.5rem;
+    border-radius: 1.4rem;
+    text-decoration: none;
+    transition: transform 300ms var(--ease-salida);
+  }
+  .historia:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+  .historia-tinta {
+    background: var(--verde-texto);
+    color: var(--verde-niebla);
+  }
+  .historia-tinta .historia-icono {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .historia-salitre {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .historia-salitre .historia-icono {
+    background: var(--verde-texto);
+    color: var(--verde-salitre);
+  }
+  .historia-niebla {
+    background: var(--verde-niebla);
+    color: var(--verde-texto);
+  }
+  .historia-niebla .historia-icono {
+    background: var(--blanco);
+    color: var(--verde-profundo);
+  }
+  .historias {
+    scroll-padding-inline: 1rem;
+  }
+  .filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--texto);
+    box-shadow: inset 0 0 0 1.5px var(--linea);
+    transition:
+      background-color 200ms var(--ease-salida),
+      box-shadow 200ms var(--ease-salida);
+  }
+  .filtro:hover {
+    background: var(--superficie-2);
+  }
+  .filtro[aria-pressed='true'] {
+    background: var(--accion);
+    color: var(--sobre-accion);
+    box-shadow: none;
+  }
+</style>
+
+<script>
+  import { animate, stagger } from 'animejs';
+  import { hayMovimiento } from '../../scripts/movimiento';
+
+  const movimiento = hayMovimiento();
+  const pista = document.querySelector<HTMLElement>('.historias')!;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-historias]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const paso = (pista.querySelector('.historia-item') as HTMLElement).offsetWidth + 12;
+      pista.scrollBy({ left: Number(b.dataset.historias) * paso * 2, behavior: movimiento ? 'smooth' : 'auto' });
+    }),
+  );
+
+  if (movimiento) {
+    animate('.historia-item', {
+      opacity: [0, 1],
+      translateX: [80, 0],
+      rotate: [3, 0],
+      delay: stagger(80, { start: 300 }),
+      duration: 1100,
+      ease: 'outExpo',
+    });
+  }
+
+  // ---- Filtro por sección ----
+  const filtros = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const notas = [...document.querySelectorAll<HTMLElement>('.nota')];
+  const vacio = document.querySelector<HTMLElement>('.vacio')!;
+  const conteo = document.querySelector<HTMLElement>('[data-conteo]')!;
+
+  filtros.forEach((f) =>
+    f.addEventListener('click', async () => {
+      const elegida = f.dataset.filtro!;
+      filtros.forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+      const visibles = notas.filter((n) => !n.hidden);
+      const nuevas = notas.filter((n) => elegida === 'todas' || n.dataset.seccion === elegida);
+
+      if (movimiento && visibles.length) {
+        await animate(visibles, { opacity: 0, translateY: 12, duration: 180, ease: 'inQuad' });
+      }
+      notas.forEach((n) => (n.hidden = !nuevas.includes(n)));
+      vacio.hidden = nuevas.length > 0;
+      const nombre = f.textContent!.trim();
+      if (!nuevas.length) vacio.querySelector('[data-vacio-seccion]')!.textContent = nombre;
+      conteo.textContent = nuevas.length
+        ? `Mostrando ${nuevas.length} ${nuevas.length === 1 ? 'nota' : 'notas'}${elegida === 'todas' ? '' : ' de ' + nombre}.`
+        : `Aún no hay notas en ${nombre}.`;
+
+      if (movimiento) {
+        const objetivos = nuevas.length ? nuevas : [vacio];
+        animate(objetivos, {
+          opacity: [0, 1],
+          translateY: [24, 0],
+          delay: stagger(60),
+          duration: 600,
+          ease: 'outExpo',
+        });
+      } else {
+        notas.forEach((n) => (n.style.opacity = ''));
+      }
+    }),
+  );
+</script>

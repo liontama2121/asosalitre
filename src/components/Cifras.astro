@@ -1,0 +1,48 @@
+---
+/**
+ * Cifras entregadas por la asociación, contadas como una frase.
+ * 9 conjuntos · 1.291 unidades · ≈ 3.873 residentes · desde 1993.
+ */
+interface Props {
+  class?: string;
+}
+const { class: clase } = Astro.props;
+const fmt = new Intl.NumberFormat('es-CO');
+---
+
+<section class:list={['cifras contenedor py-20 md:py-28', clase]} aria-labelledby="cifras-titulo">
+  <h2 id="cifras-titulo" class="sr-only">La asociación en cifras</h2>
+  <p class="cifras-frase font-display max-w-[26ch] text-[1.75rem] leading-[1.25] font-semibold tracking-[-0.02em] text-texto md:text-[3rem] lg:max-w-[27ch]" data-revelar>
+    <span data-revelar-hijo>Reunimos a</span>
+    <span data-revelar-hijo class="numero"><span data-contador="9">9</span></span>
+    <span data-revelar-hijo>conjuntos residenciales,</span>
+    <span data-revelar-hijo class="numero"><span data-contador="1291">{fmt.format(1291)}</span></span>
+    <span data-revelar-hijo>unidades y cerca de</span>
+    <span data-revelar-hijo class="numero"><span data-contador="3873">{fmt.format(3873)}</span></span>
+    <span data-revelar-hijo>residentes.</span>
+    <span data-revelar-hijo class="text-texto-2">Trabajando por el sector</span>
+    <span data-revelar-hijo class="whitespace-nowrap"><span class="text-texto-2">desde</span> <span class="numero"><span data-contador="1993" data-sin-formato>1993</span></span>.</span>
+  </p>
+  <p class="mt-6 max-w-[60ch] text-[0.9rem] text-texto-2">
+    Población estimada a partir de las unidades residenciales de los conjuntos afiliados.
+  </p>
+</section>
+
+<style>
+  .cifras-frase > span {
+    display: inline-block;
+    margin-right: 0.24em;
+  }
+  .numero {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 0.18em;
+    border-radius: 0.3em;
+    background: linear-gradient(transparent 52%, var(--verde-salitre) 52%, var(--verde-salitre) 92%, transparent 92%);
+    color: var(--verde-texto);
+  }
+  :global([data-theme='dark']) .numero {
+    background: none;
+    color: var(--verde-salitre);
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+/**
+ * Plano real de Ciudad Salitre Occidental y alrededores, trazado desde
+ * OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL).
+ * Datos en src/content/mapa-salitre.json (vías, calles, parques, agua).
+ * Siempre que se muestre, debe ir el crédito visible de OpenStreetMap.
+ */
+import mapa from '../content/mapa-salitre.json';
+
+interface Props {
+  class?: string;
+  tono?: 'papel' | 'portada';
+  /** Dibuja puntos de tráfico que recorren las avenidas reales (se animan desde la página). */
+  trafico?: boolean;
+}
+const { class: clase, tono = 'papel', trafico = false } = Astro.props;
+// Dos autos por ruta, en sentidos opuestos.
+const rutas = trafico ? mapa.rutas : [];
+---
+
+<svg
+  class:list={['mapa-salitre', `mapa-${tono}`, clase]}
+  viewBox={`0 0 ${mapa.W} ${mapa.H}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="mapa-g">
+    <path class="mapa-parques" d={mapa.parques}></path>
+    <path class="mapa-agua" d={mapa.agua}></path>
+    <path class="mapa-calles" d={mapa.calles}></path>
+    <path class="mapa-vias" d={mapa.vias}></path>
+    {
+      trafico && (
+        <g class="mapa-trafico">
+          {rutas.map((r, i) => (
+            <path class="mapa-ruta" id={`ruta-${tono}-${i}`} d={r.d} data-largo={r.l} />
+          ))}
+          {rutas.flatMap((r, i) => [
+            <circle class="mapa-auto" r="7" data-ruta={`ruta-${tono}-${i}`} data-sentido="1" data-largo={r.l} />,
+            <circle class="mapa-auto mapa-auto-b" r="5.5" data-ruta={`ruta-${tono}-${i}`} data-sentido="-1" data-largo={r.l} />,
+          ])}
+        </g>
+      )
+    }
+  </g>
+</svg>
+
+<style>
+  .mapa-salitre {
+    width: 100%;
+    height: 100%;
+  }
+  .mapa-salitre path {
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mapa-calles,
+  .mapa-vias,
+  .mapa-ruta {
+    fill: none;
+  }
+  .mapa-ruta {
+    stroke: none;
+  }
+  /* Los autos no se ven hasta que la animación los pone en ruta. */
+  .mapa-auto {
+    opacity: 0;
+    fill: var(--verde-profundo);
+    stroke: var(--verde-salitre);
+    stroke-width: 3;
+    vector-effect: none;
+  }
+  .mapa-auto-b {
+    fill: var(--verde-hoja);
+  }
+  :global([data-theme='dark']) .mapa-auto {
+    fill: var(--verde-salitre);
+    stroke: #141a0a;
+  }
+
+  /* Sobre el papel del periódico */
+  .mapa-papel .mapa-parques {
+    fill: var(--verde-salitre);
+    fill-opacity: 0.45;
+  }
+  .mapa-papel .mapa-agua {
+    fill: var(--verde-medio);
+    fill-opacity: 0.35;
+  }
+  .mapa-papel .mapa-calles {
+    stroke: var(--verde-texto);
+    stroke-opacity: 0.11;
+    stroke-width: 1;
+  }
+  .mapa-papel .mapa-vias {
+    stroke: var(--verde-texto);
+    stroke-opacity: 0.2;
+    stroke-width: 2.4;
+  }
+  :global([data-theme='dark']) .mapa-papel .mapa-parques {
+    fill-opacity: 0.1;
+  }
+  :global([data-theme='dark']) .mapa-papel .mapa-calles,
+  :global([data-theme='dark']) .mapa-papel .mapa-vias {
+    stroke: var(--verde-salitre);
+  }
+  :global([data-theme='dark']) .mapa-papel .mapa-calles {
+    stroke-opacity: 0.1;
+  }
+  :global([data-theme='dark']) .mapa-papel .mapa-vias {
+    stroke-opacity: 0.2;
+  }
+
+  /* Sobre la portada verde oscura */
+  .mapa-portada .mapa-parques {
+    fill: var(--verde-salitre);
+    fill-opacity: 0.08;
+  }
+  .mapa-portada .mapa-agua {
+    fill: none;
+  }
+  .mapa-portada .mapa-calles {
+    stroke: var(--verde-salitre);
+    stroke-opacity: 0.12;
+    stroke-width: 0.8;
+  }
+  .mapa-portada .mapa-vias {
+    stroke: var(--verde-salitre);
+    stroke-opacity: 0.28;
+    stroke-width: 1.6;
+  }
+</style>

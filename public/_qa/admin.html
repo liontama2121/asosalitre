@@ -1,0 +1,24 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" src="/admin" style="width:100vw;height:100vh;border:0"></iframe>
+<script>
+const f=document.getElementById('f');const espera=ms=>new Promise(r=>setTimeout(r,ms));
+const vista=new URLSearchParams(location.search).get('v')||'finanzas';
+f.onload=async()=>{const d=f.contentDocument;const w=f.contentWindow;
+ try{w.localStorage.clear();}catch(e){}
+ await espera(800);
+ d.querySelector('form').requestSubmit(); await espera(500);
+ const boton=t=>[...d.querySelectorAll('aside button')].find(b=>b.textContent.includes(t));
+ const poner=(sel,v)=>{const el=d.querySelector(sel);const set=Object.getOwnPropertyDescriptor(w[el.tagName==='SELECT'?'HTMLSelectElement':'HTMLInputElement'].prototype,'value').set;set.call(el,v);el.dispatchEvent(new w.Event('input',{bubbles:true}));el.dispatchEvent(new w.Event('change',{bubbles:true}));};
+ if(vista==='finanzas'){
+  boton('Presupuesto').click(); await espera(300);
+  const reg=async(tipo,valor,prog,rubro,conc)=>{[...d.querySelectorAll('main button')].find(b=>b.textContent.includes('Registrar movimiento')).click();await espera(200);
+   d.querySelector(`input[name=tipo][value=${tipo}]`).click();poner('#m-valor',valor);poner('#m-programa',prog);poner('#m-rubro',rubro);poner('#m-concepto',conc);
+   d.querySelector('form[aria-label="Nuevo movimiento"]').requestSubmit();await espera(300);};
+  await reg('ingreso','2500000','cuotas','Cuotas de conjuntos','Ejemplo: cuotas de afiliación del trimestre');
+  await reg('gasto','180000','pesa','Comunicaciones','Ejemplo: impresión de piezas de la campaña de seguridad');
+  poner('#pres-pesa','1000000'); await espera(300);
+ } else if(vista==='contenido'){ boton('Contenido').click(); await espera(400); poner('#buscar-texto','horario'); await espera(400);}
+ else if(vista==='noticias'){ boton('Noticias').click(); await espera(400);}
+ await espera(1500);const bs=[...d.querySelectorAll('aside nav button')].slice(0,4).map(b=>b.textContent.trim()+'|'+b.getAttribute('aria-current')+'|'+w.getComputedStyle(b).color+'|'+w.getComputedStyle(b).backgroundColor+'|y='+Math.round(b.getBoundingClientRect().y)+'|'+w.getComputedStyle(b).transitionProperty+' '+w.getComputedStyle(b).transitionDuration+'|cls='+b.className.slice(0,60));console.log('QA-ADMIN '+JSON.stringify(bs));
+};
+</script></body></html>

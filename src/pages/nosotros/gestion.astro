@@ -1,0 +1,138 @@
+---
+import { History, RefreshCw, Award } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import nosotros from '../../content/nosotros.json';
+---
+
+<BaseLayout
+  titulo="Nuestra gestión"
+  descripcion="La gestión de ASOSALITRE en Ciudad Salitre Occidental desde 1993: hitos, gestión histórica, gestión permanente y logros."
+>
+  <CabeceraPagina
+    titulo="Nuestra gestión"
+    entradilla="Más de tres décadas cuidando el sector: lo que hemos logrado y lo que hacemos cada año."
+    migas={[{ texto: 'Nosotros', href: '/nosotros' }, { texto: 'Nuestra gestión' }]}
+  />
+
+  <!-- Línea de tiempo -->
+  <section class="contenedor py-16 md:py-24" aria-labelledby="hitos-titulo">
+    <h2 id="hitos-titulo" class="text-[1.9rem] md:text-[2.4rem]" data-titular>Hitos</h2>
+    <ol class="linea-tiempo relative mt-10 md:mt-14">
+      <svg class="riel absolute top-2 left-[1.15rem] h-[calc(100%-1rem)] w-1 md:left-1/2 md:-ml-0.5" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="2" y1="0" x2="2" y2="100" class="riel-fondo" vector-effect="non-scaling-stroke"></line>
+        <line x1="2" y1="0" x2="2" y2="100" class="riel-avance" vector-effect="non-scaling-stroke"></line>
+      </svg>
+      {
+        nosotros.hitos.map((h, i) => (
+          <li class:list={['hito relative grid gap-2 pb-10 pl-14 md:w-1/2 md:pl-0', i % 2 === 0 ? 'md:pr-14 md:text-right' : 'md:ml-auto md:pl-14']}>
+            <span
+              class:list={['punto absolute top-1 left-1.5 grid h-8 w-8 place-items-center rounded-full', i % 2 === 0 ? 'md:right-[-1rem] md:left-auto' : 'md:left-[-1rem]']}
+              aria-hidden="true"
+            />
+            <p class="font-display text-[1.6rem] leading-none font-bold text-accion md:text-[2rem]">{h.anio}</p>
+            <p class="text-[1.05rem]">{h.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Gestión histórica y permanente -->
+  <section class="diario py-16 md:py-24" aria-label="Gestión histórica y permanente">
+    <div class="contenedor grid gap-12 lg:grid-cols-2">
+      <div data-revelar>
+        <div class="filete-doble mb-5"></div>
+        <h2 class="flex items-center gap-3 text-[1.7rem] md:text-[2.1rem]" data-revelar-hijo>
+          <History size={30} aria-hidden="true" class="text-accion" /> Gestión histórica
+        </h2>
+        <ul class="mt-6 space-y-3" data-revelar-hijo>
+          {nosotros.gestionHistorica.map((g) => <li class="item-gestion">{g}</li>)}
+        </ul>
+      </div>
+      <div data-revelar>
+        <div class="filete-doble mb-5"></div>
+        <h2 class="flex items-center gap-3 text-[1.7rem] md:text-[2.1rem]" data-revelar-hijo>
+          <RefreshCw size={28} aria-hidden="true" class="text-accion" /> Gestión permanente
+        </h2>
+        <p class="mt-2 text-texto-2" data-revelar-hijo>Cada año.</p>
+        <ul class="mt-6 space-y-3" data-revelar-hijo>
+          {nosotros.gestionPermanente.map((g) => <li class="item-gestion">{g}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logros -->
+  <section class="contenedor py-16 md:py-24" aria-labelledby="logros-titulo">
+    <h2 id="logros-titulo" class="text-[1.9rem] md:text-[2.4rem]" data-titular>Logros destacados</h2>
+    <ul class="mt-8 grid gap-4 md:grid-cols-2" data-revelar>
+      {
+        nosotros.logros.map((l) => (
+          <li class="tarjeta flex items-start gap-4 p-6" data-revelar-hijo>
+            <Award size={28} aria-hidden="true" class="mt-0.5 shrink-0 text-accion" />
+            <p class="text-[1.08rem] font-medium">{l}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .riel-fondo {
+    stroke: var(--linea);
+    stroke-width: 4;
+  }
+  .riel-avance {
+    stroke: var(--verde-hoja);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .punto {
+    background: var(--verde-salitre);
+    box-shadow:
+      0 0 0 5px var(--fondo),
+      inset 0 0 0 3px var(--verde-hoja);
+  }
+  .item-gestion {
+    position: relative;
+    padding: 0.85rem 1rem 0.85rem 2.6rem;
+    border-radius: 0.9rem;
+    background: var(--superficie);
+  }
+  .item-gestion::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 1.3rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: var(--verde-medio);
+  }
+</style>
+
+<script>
+  import { animate, onScroll, createDrawable, stagger } from 'animejs';
+  import { hayMovimiento } from '../../scripts/movimiento';
+  if (hayMovimiento()) {
+    const [avance] = createDrawable('.riel-avance');
+    animate(avance, {
+      draw: ['0 0', '0 1'],
+      ease: 'linear',
+      autoplay: onScroll({ target: '.linea-tiempo', enter: 'bottom-=20% top', leave: 'bottom top', sync: true }),
+    });
+    document.querySelectorAll<HTMLElement>('.hito').forEach((h) => {
+      animate(h.querySelectorAll('.punto, p'), {
+        opacity: [0, 1],
+        scale: [0.6, 1],
+        translateY: [16, 0],
+        delay: stagger(90),
+        duration: 800,
+        ease: 'outBack(1.6)',
+        autoplay: onScroll({ target: h, enter: 'bottom-=12% top' }),
+      });
+    });
+  }
+</script>

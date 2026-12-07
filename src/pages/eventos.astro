@@ -1,0 +1,28 @@
+---
+import { CalendarX } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import IconoMarca from '../components/IconoMarca.astro';
+import sitio from '../content/sitio.json';
+// En la fase 4 los eventos salen de D1 (inscripción con cupos, lista de espera y QR).
+const eventos: unknown[] = [];
+---
+
+<BaseLayout titulo="Eventos" descripcion="Eventos de ASOSALITRE en Ciudad Salitre Occidental: asambleas, reuniones de seguridad, jornadas y actividades.">
+  <CabeceraPagina titulo="Eventos" entradilla="Asambleas, reuniones de seguridad, jornadas y actividades para los vecinos." migas={[{ texto: 'Eventos' }]} />
+  <section class="contenedor py-16 md:py-24">
+    <ul class="flex flex-wrap gap-2" aria-label="Tipos de eventos">
+      {sitio.eventos.tipos.map((t) => <li class="rounded-full bg-superficie-2 px-4 py-2 text-[0.9rem] font-medium">{t}</li>)}
+    </ul>
+    {
+      eventos.length === 0 && (
+        <div class="tarjeta mt-10 max-w-2xl p-8 text-center md:p-12" data-revelar>
+          <CalendarX size={44} aria-hidden="true" class="mx-auto text-accion" data-revelar-hijo />
+          <h2 class="mt-4 text-[1.5rem]" data-revelar-hijo>Aún no hay eventos programados</h2>
+          <p class="mt-2 text-texto-2" data-revelar-hijo>Síguenos en redes o únete a los grupos de WhatsApp para enterarte.</p>
+          <a href="/whatsapp" class="btn btn-primario mt-6" data-revelar-hijo><IconoMarca red="whatsapp" size={20} /> Unirme a los grupos</a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

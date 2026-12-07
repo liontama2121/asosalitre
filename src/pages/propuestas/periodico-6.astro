@@ -1,0 +1,125 @@
+---
+import { Clock } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+import AvisoMuestra from '../../components/AvisoMuestra.astro';
+import IconoMarca from '../../components/IconoMarca.astro';
+import Skyline from '../../components/Skyline.astro';
+import IlustracionNota from '../../components/IlustracionNota.astro';
+import { muestra, seccion as buscarSeccion } from '../../lib/periodico';
+
+const [apertura, segunda, ...breves] = muestra;
+---
+
+<BaseLayout titulo="Propuesta Periódico 6" descripcion="Propuesta de diseño del Periódico Ciudad Salitre." noIndex>
+  <PropuestaBarra actual="/propuestas/periodico-6" />
+  <AvisoMuestra />
+
+  <div class="contenedor pt-8 md:pt-12">
+    <article class="pliego relative mx-auto max-w-[68rem] bg-superficie px-5 pt-8 pb-12 md:px-12 md:pt-12 md:pb-16" aria-labelledby="pliego-titulo">
+      <!-- Cabezote -->
+      <header class="text-center">
+        <div class="pliego-silueta mx-auto h-10 max-w-md md:h-14" aria-hidden="true">
+          <Skyline alto="100%" ajuste="estirar" />
+        </div>
+        <h1 id="pliego-titulo" class="cabezote mt-3 text-[2.6rem] leading-[0.95] tracking-[-0.045em] md:text-[4.8rem]">
+          Ciudad Salitre
+        </h1>
+        <div class="meta mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 border-y-2 border-texto py-2.5 text-[0.88rem] font-medium">
+          <span>Edición 3</span>
+          <span>Bimestral y virtual</span>
+          <span>Un periódico de ASOSALITRE desde 1993</span>
+        </div>
+      </header>
+
+      <!-- Apertura a lo ancho -->
+      <section class="bloque mt-9 md:mt-12">
+        <p class="flex items-center justify-center gap-2 text-[0.92rem] font-semibold text-accion">
+          {buscarSeccion(apertura.seccion).nombre}
+        </p>
+        <h2 class="mx-auto mt-3 max-w-[22ch] text-center text-[1.9rem] leading-[1.08] tracking-[-0.035em] md:text-[3.3rem]">
+          <a href="#" class="text-texto no-underline hover:underline">{apertura.titular}</a>
+        </h2>
+        <p class="mx-auto mt-5 max-w-[60ch] text-left text-[1.1rem] text-texto-2 md:text-center">{apertura.bajada}</p>
+      </section>
+
+      <!-- Columnas -->
+      <div class="columnas mt-10 border-t border-linea pt-8 md:mt-14 md:columns-2 md:gap-10 lg:columns-3">
+        <section class="bloque nota mb-8 break-inside-avoid">
+          <div class="overflow-hidden rounded-lg">
+            <IlustracionNota seccion={segunda.seccion} proporcion="4/3" tamIcono={34} />
+          </div>
+          <p class="mt-4 text-[0.88rem] font-semibold text-accion">{buscarSeccion(segunda.seccion).nombre}</p>
+          <h3 class="mt-1 text-[1.4rem] leading-[1.15]">
+            <a href="#" class="text-texto no-underline hover:underline">{segunda.titular}</a>
+          </h3>
+          <p class="mt-2 text-texto-2">{segunda.bajada}</p>
+        </section>
+        {
+          breves.map((n) => (
+            <section class="bloque nota mb-8 break-inside-avoid border-t border-linea pt-6 first-of-type:border-0">
+              <p class="text-[0.88rem] font-semibold text-accion">{buscarSeccion(n.seccion).nombre}</p>
+              <h3 class="mt-1 text-[1.2rem] leading-[1.2]">
+                <a href="#" class="text-texto no-underline hover:underline">{n.titular}</a>
+              </h3>
+              <p class="mt-2 text-[0.95rem] text-texto-2">{n.bajada}</p>
+            </section>
+          ))
+        }
+        <section class="bloque nota mb-8 break-inside-avoid rounded-xl bg-superficie-2 p-5">
+          <p class="font-display text-[1.15rem] leading-tight font-bold">La edición completa en PDF</p>
+          <p class="mt-2 inline-flex items-center gap-2 text-[0.95rem] text-texto-2">
+            <Clock size={18} aria-hidden="true" class="text-atencion" /> En preparación
+          </p>
+          <a href="/whatsapp" class="btn btn-primario mt-4 w-full">
+            <IconoMarca red="whatsapp" size={20} /> Recíbela por WhatsApp
+          </a>
+        </section>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .pliego {
+    border-radius: 0.5rem;
+    box-shadow:
+      0 1px 2px rgb(var(--sombra) / 0.06),
+      0 30px 60px -40px rgb(var(--sombra) / 0.45);
+  }
+  .columnas {
+    column-rule: 1px solid var(--linea);
+  }
+</style>
+
+<script>
+  import { animate, stagger, splitText, onScroll } from 'animejs';
+  import { hayMovimiento, levantarSilueta } from '../../scripts/movimiento';
+
+  if (hayMovimiento()) {
+    // La hoja se despliega sobre la mesa.
+    animate('.pliego', {
+      opacity: [0, 1],
+      translateY: [40, 0],
+      rotateX: [10, 0],
+      scale: [0.97, 1],
+      transformPerspective: 1200,
+      duration: 1300,
+      ease: 'outExpo',
+    });
+    levantarSilueta(document.querySelector('.pliego-silueta'), { retraso: 350 });
+    const { chars } = splitText('.cabezote', { chars: { wrap: 'clip' }, accessible: true });
+    animate(chars, { translateY: ['105%', '0%'], duration: 1000, delay: stagger(40, { from: 'center', start: 300 }), ease: 'outExpo' });
+    animate('.meta', { clipPath: ['inset(0 50% 0 50%)', 'inset(0 0% 0 0%)'], duration: 1100, delay: 700, ease: 'inOutExpo' });
+    document.querySelectorAll<HTMLElement>('.nota').forEach((nota, i) => {
+      animate(nota, {
+        opacity: [0, 1],
+        translateY: [26, 0],
+        duration: 900,
+        delay: (i % 3) * 90,
+        ease: 'outExpo',
+        autoplay: onScroll({ target: nota, enter: 'bottom-=5% top' }),
+      });
+    });
+  }
+</script>

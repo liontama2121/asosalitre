@@ -1,0 +1,105 @@
+{
+  "nota": "Los soportes de los programas están en proceso de actualización.",
+  "programas": [
+    {
+      "slug": "respuestas-por-lo-nuestro",
+      "nombre": "Respuestas por lo Nuestro",
+      "icono": "megaphone",
+      "resumen": "Jornadas para caracterizar las problemáticas del sector y llevarlas a las entidades.",
+      "deQueSeTrata": "Jornadas de caracterización de problemáticas puntuales del sector, para adelantar los requerimientos ante las entidades locales y distritales mediante derechos de petición.",
+      "actividades": [
+        "Identificación en tiempo real, con administradores y comunidad, de problemáticas de seguridad, espacio público, movilidad y ambiente.",
+        "Procedimiento para identificar situaciones que requieren intervención institucional.",
+        "Cronograma de seguimiento y divulgación de la gestión.",
+        "Gestión conjunta con la comunidad para promover la participación."
+      ],
+      "lineas": null,
+      "dato": null,
+      "responsables": "Gerencia, Vicepresidencia y Comisión Institucional y de Seguridad, administradores y comunidad.",
+      "comoParticipar": "Afíliate y únete a los canales institucionales de WhatsApp, o envía tu solicitud al correo institucional con la situación, la dirección exacta, la hora y los soportes que tengas.",
+      "cta": { "texto": "Reporta una situación", "href": "/reporta" }
+    },
+    {
+      "slug": "pesa",
+      "nombre": "Plan Estratégico de Seguridad – PESA",
+      "icono": "shield-check",
+      "resumen": "Estrategias coordinadas con las autoridades para la seguridad de Ciudad Salitre Occidental.",
+      "deQueSeTrata": "Un programa unificado de estrategias y procedimientos, coordinado con las autoridades y el trabajo conjunto entre entidades nacionales, distritales y locales y la comunidad, para identificar, hacer seguimiento, controlar y mitigar situaciones de ilegalidad y delincuencia en Ciudad Salitre Occidental.",
+      "actividades": null,
+      "lineas": [
+        { "nombre": "Organizacional", "texto": "Planeación, participación, dirección y seguimiento." },
+        { "nombre": "De operación", "texto": "Caracterización del territorio y de las problemáticas." },
+        { "nombre": "De sensibilización y promoción", "texto": "Pedagogía para replicar el proyecto." },
+        { "nombre": "De prevención", "texto": "Seguimiento, disuasión y espacios informativos." },
+        { "nombre": "De reacción", "texto": "Canales unificados que respaldan a las autoridades." }
+      ],
+      "dato": null,
+      "responsables": "Gerencia, Vicepresidencia y Comisión Institucional y de Seguridad, administradores, comunidad afiliada y entidades.",
+      "comoParticipar": "Afiliación y registro en los canales institucionales de WhatsApp.",
+      "cta": { "texto": "Unirme a los grupos de WhatsApp", "href": "/whatsapp" }
+    },
+    {
+      "slug": "salitre-emprende",
+      "nombre": "Salitre Emprende",
+      "icono": "store",
+      "resumen": "Respaldo a los emprendimientos de la comunidad residencial.",
+      "deQueSeTrata": "Respaldar las iniciativas de emprendimiento de la comunidad residencial a través de tres líneas: organización, capacitación y operación.",
+      "actividades": [
+        "Planeación del programa.",
+        "Convenios estratégicos con actores del sector.",
+        "Herramientas de posicionamiento y divulgación entre la comunidad salitrense.",
+        "Comunidad organizada de emprendedores.",
+        "Programa autosostenible."
+      ],
+      "lineas": null,
+      "dato": { "valor": "35", "texto": "emprendedores inscritos" },
+      "responsables": "Gerencia, Vicepresidencia y Comisión de Bienestar, y los emprendedores registrados.",
+      "comoParticipar": "Inscríbete al programa con el formulario de inscripción.",
+      "cta": { "texto": "Ver el catálogo de emprendimientos", "href": "/salitre-emprende" }
+    },
+    {
+      "slug": "atentos",
+      "nombre": "ATENTOS – Programa de Atención y Prevención de Emergencias",
+      "icono": "siren",
+      "resumen": "Prevención y reacción ante catástrofes y emergencias.",
+      "deQueSeTrata": "Organizar y sensibilizar a la comunidad en los procedimientos para prevenir y reaccionar ante catástrofes y emergencias.",
+      "actividades": [
+        "Procesos informativos.",
+        "Espacios de sensibilización.",
+        "Acompañamiento a jornadas distritales como el Simulacro Distrital."
+      ],
+      "lineas": null,
+      "dato": null,
+      "responsables": "Gerencia, Vicepresidencia y Comisión de Bienestar.",
+      "comoParticipar": "Afíliate y participa en los espacios de la comisión.",
+      "cta": { "texto": "Escríbenos para participar", "href": "/contacto" }
+    },
+    {
+      "slug": "pica",
+      "nombre": "PICA – Plan Integral de Comunicaciones Asosalitre",
+      "icono": "radio",
+      "resumen": "Objetivos, estrategias y protocolos para todos los canales de la asociación.",
+      "deQueSeTrata": "Una herramienta de comunicación que reúne objetivos, estrategias y acciones internas y externas, con protocolos para todos los canales de la asociación.",
+      "actividades": [
+        "Manejo de marca.",
+        "Lineamientos de comunicación.",
+        "Protocolos de operación.",
+        "Comunicación interna.",
+        "Medios para divulgar las actividades."
+      ],
+      "lineas": null,
+      "dato": null,
+      "responsables": "Gerencia, Vicepresidencia y Comisión de Comunicaciones.",
+      "comoParticipar": "Afíliate, participa en la comisión o inscríbete en los canales institucionales.",
+      "cta": { "texto": "Inscribirme en los canales", "href": "/whatsapp" }
+    }
+  ],
+  "enDesarrollo": [
+    { "nombre": "Salitre Convive", "texto": "Espacios de integración comunitaria en el espacio público y los conjuntos, en torno a la cultura, la música, la recreación y el deporte." }
+  ],
+  "proximamente": [
+    { "nombre": "AMA – Adulto Mayor Asosalitre", "texto": "Programa para el adulto mayor." },
+    { "nombre": "ZOOSALITRE", "texto": "Mascotas y defensa animal." },
+    { "nombre": "VIP Asosalitre", "texto": "Programa próximo de la asociación." }
+  ]
+}

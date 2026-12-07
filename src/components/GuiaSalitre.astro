@@ -1,0 +1,371 @@
+---
+/**
+ * Guía Ciudad Salitre: bot de preguntas y respuestas (sin IA).
+ * Datos en src/lib/guia.ts. Respuestas solo con información oficial.
+ */
+import { Signpost, X, Send } from '@lucide/astro';
+import Skyline from './Skyline.astro';
+import { entradas, sugeridas, respuestaDesconocida } from '../lib/guia';
+
+const datos = { entradas, sugeridas, respuestaDesconocida };
+---
+
+<div class="guia">
+  <button
+    type="button"
+    class="guia-abrir font-display fixed bottom-4 left-4 z-20 inline-flex h-14 items-center gap-2 rounded-full bg-[var(--verde-salitre)] pr-5 pl-3 text-[0.95rem] font-semibold text-tinta shadow-[0_10px_30px_-10px_rgb(30_42_11/0.6)] md:bottom-6 md:left-6"
+    aria-expanded="false"
+    aria-controls="guia-panel"
+  >
+    <span class="guia-abrir-icono grid h-9 w-9 place-items-center rounded-full bg-tinta text-[var(--verde-salitre)]">
+      <Signpost size={20} aria-hidden="true" />
+    </span>
+    <span>Guía<span class="hidden sm:inline"> Salitre</span></span>
+  </button>
+
+  <section
+    id="guia-panel"
+    class="guia-panel fixed bottom-3 left-3 z-40 flex w-[min(25rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.5rem] bg-superficie md:bottom-6 md:left-6"
+    role="dialog"
+    aria-labelledby="guia-titulo"
+    hidden
+  >
+    <header class="guia-cabecera relative isolate overflow-hidden px-5 pt-4 pb-14">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="guia-titulo" class="text-[1.2rem]">Guía Ciudad Salitre</h2>
+          <p class="guia-subtitulo mt-0.5 text-[0.85rem]">Respuestas con información oficial de ASOSALITRE</p>
+        </div>
+        <button type="button" class="guia-cerrar -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-black/10" aria-label="Cerrar la guía">
+          <X size={22} aria-hidden="true" />
+        </button>
+      </div>
+      <div class="guia-silueta absolute inset-x-0 bottom-0 -z-10 h-12" aria-hidden="true">
+        <Skyline alto="100%" ventanas tono="sobre-marca" />
+      </div>
+    </header>
+
+    <div class="guia-mensajes flex max-h-[min(24rem,52dvh)] min-h-48 flex-col gap-3 overflow-y-auto px-4 py-4" role="log" aria-live="polite" aria-label="Conversación"></div>
+
+    <div class="guia-sugeridas flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:thin]" role="group" aria-label="Preguntas sugeridas"></div>
+
+    <form class="guia-form flex gap-2 border-t border-linea p-3">
+      <label for="guia-entrada" class="sr-only">Escribe tu pregunta</label>
+      <input
+        id="guia-entrada"
+        type="text"
+        autocomplete="off"
+        maxlength="140"
+        class="min-h-12 w-full rounded-full border-2 border-texto-2/40 bg-fondo px-4 text-[0.95rem] text-texto placeholder:text-texto-2 focus:border-accion"
+        placeholder="Escribe tu pregunta"
+      />
+      <button type="submit" class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accion text-sobre-accion" aria-label="Enviar pregunta">
+        <Send size={20} aria-hidden="true" />
+      </button>
+    </form>
+  </section>
+
+  <script type="application/json" id="guia-datos" set:html={JSON.stringify(datos)} />
+</div>
+
+<style>
+  /* La guía siempre es blanca y verde, también en modo oscuro. */
+  .guia-panel {
+    --fondo: #ffffff;
+    --superficie: #ffffff;
+    --superficie-2: var(--verde-niebla);
+    --texto: var(--verde-texto);
+    --texto-2: var(--gris-oliva);
+    --accion: var(--verde-profundo);
+    --sobre-accion: #ffffff;
+    --linea: #d6e0b4;
+    --foco: var(--verde-profundo);
+    color: var(--verde-texto);
+    border: 1.5px solid #d6e0b4;
+    box-shadow:
+      0 2px 6px rgb(var(--sombra) / 0.08),
+      0 30px 70px -20px rgb(var(--sombra) / 0.55);
+    transform-origin: 0% 100%;
+  }
+  .guia-cabecera {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .guia-subtitulo {
+    color: #3b4c12;
+  }
+  .guia-abrir {
+    transition: transform 250ms var(--ease-salida);
+  }
+  .guia-abrir:hover {
+    transform: translateY(-2px);
+  }
+  :global(.guia-burbuja) {
+    max-width: 88%;
+    padding: 0.7rem 0.95rem;
+    border-radius: 1.1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  :global(.guia-bot) {
+    align-self: flex-start;
+    background: var(--superficie-2);
+    color: var(--texto);
+    border-bottom-left-radius: 0.35rem;
+  }
+  :global(.guia-bot p + p) {
+    margin-top: 0.45rem;
+  }
+  :global(.guia-yo) {
+    align-self: flex-end;
+    background: var(--accion);
+    color: var(--sobre-accion);
+    border-bottom-right-radius: 0.35rem;
+  }
+  :global(.guia-acciones) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+  }
+  :global(.guia-accion) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border-radius: 999px;
+    background: var(--superficie);
+    color: var(--accion);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1.5px var(--linea);
+  }
+  :global(.guia-accion:hover) {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  :global(.guia-chip) {
+    flex-shrink: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--texto);
+    box-shadow: inset 0 0 0 1.5px var(--linea);
+    white-space: nowrap;
+    transition: background-color 200ms var(--ease-salida);
+  }
+  :global(.guia-chip:hover) {
+    background: var(--superficie-2);
+  }
+  :global(.guia-escribiendo) {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+  }
+  :global(.guia-escribiendo span) {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--texto-2);
+  }
+  @media (max-width: 47.99rem) {
+    .guia-panel {
+      left: 0.75rem;
+      bottom: 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  import { animate, stagger } from 'animejs';
+  import { hayMovimiento, levantarSilueta } from '../scripts/movimiento';
+
+  type Accion = { texto: string; href: string; externo?: boolean };
+  type Entrada = { id: string; pregunta: string; claves: string[]; respuesta: string[]; acciones?: Accion[] };
+  const datos = JSON.parse(document.getElementById('guia-datos')!.textContent!) as {
+    entradas: Entrada[];
+    sugeridas: string[];
+    respuestaDesconocida: { respuesta: string[]; acciones: Accion[] };
+  };
+
+  const movimiento = hayMovimiento();
+  const btnAbrir = document.querySelector<HTMLButtonElement>('.guia-abrir')!;
+  const panel = document.getElementById('guia-panel')!;
+  const mensajes = panel.querySelector<HTMLElement>('.guia-mensajes')!;
+  const sugeridasEl = panel.querySelector<HTMLElement>('.guia-sugeridas')!;
+  const form = panel.querySelector<HTMLFormElement>('.guia-form')!;
+  const entrada = panel.querySelector<HTMLInputElement>('#guia-entrada')!;
+  let iniciada = false;
+
+  const normalizar = (t: string) =>
+    t
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9ñ ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  /** Busca la entrada con más palabras clave presentes en la pregunta. */
+  const buscar = (texto: string) => {
+    const t = ` ${normalizar(texto)} `;
+    let mejor: Entrada | null = null;
+    let puntaje = 0;
+    for (const e of datos.entradas) {
+      const p = e.claves.reduce((acc, c) => acc + (t.includes(` ${normalizar(c)}`) ? (c.includes(' ') ? 2 : 1) : 0), 0);
+      if (p > puntaje) {
+        puntaje = p;
+        mejor = e;
+      }
+    }
+    return mejor;
+  };
+
+  const entrar = (el: Element) => {
+    if (movimiento) animate(el, { opacity: [0, 1], translateY: [14, 0], scale: [0.96, 1], duration: 450, ease: 'outExpo' });
+    mensajes.scrollTop = mensajes.scrollHeight;
+  };
+
+  const burbujaYo = (texto: string) => {
+    const b = document.createElement('div');
+    b.className = 'guia-burbuja guia-yo';
+    b.textContent = texto;
+    mensajes.append(b);
+    entrar(b);
+  };
+
+  const burbujaBot = async (parrafos: string[], acciones: Accion[] = []) => {
+    // "Escribiendo…" breve, solo como señal de que el bot responde.
+    const escribiendo = document.createElement('div');
+    escribiendo.className = 'guia-burbuja guia-bot';
+    escribiendo.innerHTML = '<span class="guia-escribiendo" aria-hidden="true"><span></span><span></span><span></span></span>';
+    mensajes.append(escribiendo);
+    entrar(escribiendo);
+    if (movimiento) {
+      const puntos = animate(escribiendo.querySelectorAll('.guia-escribiendo span'), {
+        translateY: [0, -5, 0],
+        duration: 600,
+        delay: stagger(120),
+        loop: true,
+        ease: 'inOutSine',
+      });
+      await new Promise((r) => setTimeout(r, 650));
+      puntos.pause();
+    }
+    escribiendo.remove();
+
+    const b = document.createElement('div');
+    b.className = 'guia-burbuja guia-bot';
+    for (const p of parrafos) {
+      const el = document.createElement('p');
+      el.textContent = p;
+      b.append(el);
+    }
+    if (acciones.length) {
+      const fila = document.createElement('div');
+      fila.className = 'guia-acciones';
+      for (const a of acciones) {
+        const link = document.createElement('a');
+        link.className = 'guia-accion';
+        link.href = a.href;
+        link.textContent = a.texto;
+        if (a.externo) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.setAttribute('aria-label', `${a.texto} (se abre en una pestaña nueva)`);
+        }
+        fila.append(link);
+      }
+      b.append(fila);
+    }
+    mensajes.append(b);
+    entrar(b);
+    if (movimiento && acciones.length)
+      animate(b.querySelectorAll('.guia-accion'), {
+        opacity: [0, 1],
+        translateY: [8, 0],
+        delay: stagger(70, { start: 150 }),
+        duration: 400,
+        ease: 'outExpo',
+      });
+  };
+
+  const pintarSugeridas = (excluir?: string) => {
+    sugeridasEl.replaceChildren();
+    const ids = datos.sugeridas.filter((id) => id !== excluir);
+    for (const id of ids) {
+      const e = datos.entradas.find((x) => x.id === id);
+      if (!e) continue;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'guia-chip';
+      chip.textContent = e.pregunta;
+      chip.addEventListener('click', () => preguntar(e.pregunta, e));
+      sugeridasEl.append(chip);
+    }
+    if (movimiento)
+      animate(sugeridasEl.children, { opacity: [0, 1], translateX: [16, 0], delay: stagger(50), duration: 450, ease: 'outExpo' });
+  };
+
+  const preguntar = async (texto: string, directa?: Entrada) => {
+    burbujaYo(texto);
+    const e = directa ?? buscar(texto);
+    if (e) await burbujaBot(e.respuesta, e.acciones);
+    else await burbujaBot(datos.respuestaDesconocida.respuesta, datos.respuestaDesconocida.acciones);
+    pintarSugeridas(e?.id);
+  };
+
+  const iniciar = async () => {
+    iniciada = true;
+    await burbujaBot([
+      '¡Hola, vecino! Soy la guía de Ciudad Salitre.',
+      'Toca una pregunta o escribe la tuya, por ejemplo: «horario», «afiliar mi conjunto» o «reportar un hueco».',
+    ]);
+    pintarSugeridas();
+  };
+
+  const abrir = () => {
+    panel.hidden = false;
+    btnAbrir.setAttribute('aria-expanded', 'true');
+    btnAbrir.hidden = true;
+    if (movimiento) {
+      animate(panel, { opacity: [0, 1], scale: [0.85, 1], translateY: [20, 0], duration: 550, ease: 'outExpo' });
+      levantarSilueta(panel.querySelector('.guia-silueta'), { retraso: 120, ritmo: 0.6 });
+    }
+    entrada.focus();
+    if (!iniciada) iniciar();
+  };
+
+  const cerrar = () => {
+    panel.hidden = true;
+    btnAbrir.hidden = false;
+    btnAbrir.setAttribute('aria-expanded', 'false');
+    btnAbrir.focus();
+  };
+
+  btnAbrir.addEventListener('click', abrir);
+  panel.querySelector('.guia-cerrar')!.addEventListener('click', cerrar);
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrar();
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = entrada.value.trim();
+    if (!t) return;
+    entrada.value = '';
+    preguntar(t);
+  });
+
+  // Saludo único: el ícono del botón se mueve una vez para darse a conocer.
+  if (movimiento)
+    animate(btnAbrir.querySelector('.guia-abrir-icono')!, {
+      rotate: [0, -14, 12, -8, 0],
+      duration: 1200,
+      delay: 2500,
+      ease: 'inOutSine',
+    });
+</script>

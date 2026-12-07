@@ -1,0 +1,41 @@
+---
+import { Building2, ArrowRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import data from '../content/conjuntos.json';
+
+// El mapa de conjuntos solo aparece cuando haya coordenadas.
+const conCoordenadas = data.conjuntos.filter((c) => c.coordenadas);
+---
+
+<BaseLayout
+  titulo="Conjuntos afiliados"
+  descripcion="Los 9 conjuntos residenciales afiliados a ASOSALITRE en Ciudad Salitre Occidental: 1.291 unidades y cerca de 3.873 residentes."
+>
+  <CabeceraPagina titulo="Conjuntos afiliados" entradilla={data.resumen} migas={[{ texto: 'Conjuntos afiliados' }]} />
+
+  <section class="contenedor py-16 md:py-24" aria-label="Lista de conjuntos">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-revelar>
+      {
+        data.conjuntos.map((c) => (
+          <li class="conjunto tarjeta flex items-center gap-4 p-5" data-revelar-hijo>
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-superficie-2 text-accion">
+              <Building2 size={26} aria-hidden="true" />
+            </span>
+            <div>
+              <h2 class="text-[1.15rem] leading-tight">{c.nombre}</h2>
+              {c.direccion && <p class="mt-1 text-[0.92rem] text-texto-2">{c.direccion}</p>}
+              {c.unidades && <p class="text-[0.92rem] text-texto-2">{c.unidades} unidades</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    {conCoordenadas.length === 0 && <p class="mt-6 text-[0.92rem] text-texto-2">El mapa de los conjuntos se publicará cuando tengamos su ubicación.</p>}
+
+    <div class="mt-14 flex flex-col items-start gap-4 rounded-[1.5rem] bg-superficie-2 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+      <p class="font-display text-[1.3rem] leading-tight font-bold md:text-[1.55rem]">¿Tu conjunto aún no está afiliado?</p>
+      <a href="/afiliate" class="btn btn-primario">Conoce cómo afiliarlo <ArrowRight size={20} aria-hidden="true" /></a>
+    </div>
+  </section>
+</BaseLayout>

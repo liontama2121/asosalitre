@@ -1,0 +1,75 @@
+{
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo solicito apoyo para atender situaciones o problemáticas del sector?",
+      "respuesta": "Llena el formulario «Reporta una situación» o escríbenos desde Contacto.",
+      "acciones": [
+        { "texto": "Reportar una situación", "href": "/reporta" },
+        { "texto": "Contacto", "href": "/contacto" }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo conozco los procesos y actividades que adelanta la asociación?",
+      "respuesta": "Inscríbete en nuestros canales de comunicación institucional y síguenos en redes sociales.",
+      "acciones": [{ "texto": "Inscribirme en los canales", "href": "/whatsapp" }]
+    },
+    {
+      "pregunta": "¿Cómo me uno a los grupos institucionales de WhatsApp?",
+      "respuesta": "Diligencia el formato de inscripción.",
+      "acciones": [{ "texto": "Ir al formato de inscripción", "href": "/whatsapp" }]
+    },
+    {
+      "pregunta": "¿Cómo contacto a la asociación?",
+      "respuesta": "contacto",
+      "acciones": []
+    },
+    {
+      "pregunta": "¿Cómo afilio mi conjunto?",
+      "respuesta": "Conoce los beneficios y los pasos para afiliar tu conjunto.",
+      "acciones": [{ "texto": "Afilia tu conjunto", "href": "/afiliate" }]
+    }
+  ],
+  "transparencia": {
+    "documentos": [
+      { "tipo": "informes", "nombre": "Informes de gestión", "descripcion": "Asosalitre genera un informe de gestión mensual en PDF.", "visibilidad": "publico", "archivos": [] },
+      { "tipo": "estados-financieros", "nombre": "Estados financieros", "descripcion": null, "visibilidad": "publico", "archivos": [] },
+      { "tipo": "certificado-ccb", "nombre": "Certificado de la Cámara de Comercio de Bogotá", "descripcion": null, "visibilidad": "publico", "archivos": [] },
+      { "tipo": "politica-datos", "nombre": "Política de tratamiento de datos personales", "descripcion": null, "visibilidad": "publico", "archivos": [] },
+      { "tipo": "brochure", "nombre": "Brochure", "descripcion": null, "visibilidad": "publico", "archivos": [] },
+      { "tipo": "estatutos", "nombre": "Estatutos", "descripcion": "Disponibles para vecinos registrados.", "visibilidad": "registrados", "archivos": [] }
+    ]
+  },
+  "afiliacion": {
+    "beneficios": [
+      { "icono": "users", "texto": "Equipo administrativo que atiende y gestiona las solicitudes de la comunidad afiliada." },
+      { "icono": "landmark", "texto": "Gestión y enlace con autoridades locales y distritales para agilizar las intervenciones." },
+      { "icono": "shield-check", "texto": "Estrategia de seguridad externa: apoyo a la Policía MEBOG y al CAI Salitre, desarrollo de estrategias y acompañamiento a operativos." },
+      { "icono": "bus", "texto": "Seguimiento al mantenimiento de la malla vial, operativos de movilidad y enlace institucional." },
+      { "icono": "lamp", "texto": "Defensa y cuidado del espacio público: aseo, iluminación, ornato y redes." },
+      { "icono": "trees", "texto": "Cronograma de mantenimiento de zonas verdes, poda, arbolado y procesos ambientales." },
+      { "icono": "radio", "texto": "Red de canales y medios de comunicación internos para la comunidad afiliada." },
+      { "icono": "heart-handshake", "texto": "Programas y espacios de bienestar con beneficios diferenciales para afiliados." }
+    ],
+    "pasos": [
+      "Abre espacios previos con el consejo y la administración.",
+      "Comparte la iniciativa con los vecinos de la copropiedad.",
+      "Solicita que el rubro de afiliación se incluya en el presupuesto del conjunto.",
+      "Pide el espacio de presentación y propuesta de afiliación de Asosalitre.",
+      "Presenta y apoya la propuesta en la Asamblea de Copropietarios.",
+      "Vota para aprobar el ingreso para el año correspondiente."
+    ],
+    "mostrarCuota": false,
+    "cuota": "$7.600 con incremento anual según el SMMLV",
+    "_nota": "No publicar la cuota hasta que la Vicepresidencia Financiera y la Junta lo aprueben."
+  },
+  "contacto": {
+    "temas": ["Información general", "Seguridad", "Afiliación", "Quejas y reclamos", "Espacio público", "Adulto mayor", "Otro"],
+    "responde": "David Cajicá Rincón, Gerente",
+    "tiempoRespuesta": null,
+    "_todo": "TODO: confirmar tiempo de respuesta. Mientras tanto: «Te responderemos lo antes posible»."
+  },
+  "eventos": {
+    "tipos": ["Asambleas", "Reuniones de seguridad", "Actividades del adulto mayor", "Eventos culturales", "Deportivos", "Jornadas de emprendimiento", "Jornadas ambientales"]
+  },
+  "politicaVersion": "borrador-2026-12"
+}

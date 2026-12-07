@@ -1,0 +1,52 @@
+---
+import { Info, X } from '@lucide/astro';
+import asociacion from '../content/asociacion.json';
+
+// En la fase 3 el aviso vendrá de D1 (programable con fecha de inicio y fin).
+const { aviso } = asociacion;
+---
+
+{
+  aviso.activo && (
+    <div class="barra-aviso bg-salitre text-tinta" data-aviso={aviso.texto}>
+      <div class="contenedor flex min-h-11 items-center gap-3 py-1.5 text-[0.88rem] font-medium">
+        <Info size={18} aria-hidden="true" class="shrink-0" />
+        <p class="mr-auto">
+          {aviso.enlace ? (
+            <a href={aviso.enlace} class="underline">
+              {aviso.texto}
+            </a>
+          ) : (
+            aviso.texto
+          )}
+        </p>
+        <button
+          type="button"
+          class="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-black/8"
+          aria-label="Cerrar aviso"
+          data-cerrar-aviso
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const barra = document.querySelector<HTMLElement>('.barra-aviso');
+  if (barra) {
+    const clave = 'asosalitre-aviso:' + barra.dataset.aviso;
+    let cerrado = false;
+    try {
+      cerrado = localStorage.getItem(clave) === '1';
+    } catch {}
+    barra.hidden = cerrado;
+    barra.querySelector('[data-cerrar-aviso]')?.addEventListener('click', () => {
+      barra.hidden = true;
+      try {
+        localStorage.setItem(clave, '1');
+      } catch {}
+    });
+  }
+</script>

@@ -1,0 +1,72 @@
+---
+/**
+ * Ilustración de respaldo para notas sin foto: silueta + ícono de la sección.
+ * Mantiene la proporción fija para que, cuando llegue la foto real, se
+ * reemplace por <Picture> sin mover el diseño.
+ */
+import Skyline from './Skyline.astro';
+import { seccion as buscarSeccion, type SlugSeccion } from '../lib/periodico';
+
+interface Props {
+  seccion: SlugSeccion;
+  proporcion?: '16/9' | '4/3' | '1/1' | '3/4' | '9/16';
+  tono?: 'claro' | 'oscuro' | 'marca';
+  class?: string;
+  tamIcono?: number;
+}
+
+const { seccion, proporcion = '16/9', tono = 'claro', class: clase, tamIcono = 56 } = Astro.props;
+const { Icono, nombre } = buscarSeccion(seccion);
+---
+
+<figure
+  class:list={['ilustracion-nota relative isolate m-0 overflow-hidden', `tono-${tono}`, clase]}
+  style={`aspect-ratio:${proporcion}`}
+  role="img"
+  aria-label={`Ilustración de la sección ${nombre}`}
+>
+  <div class="patron absolute inset-0 -z-10"></div>
+  <div class="absolute inset-x-0 bottom-0 h-[55%]">
+    <Skyline alto="100%" tono={tono === 'marca' ? 'sobre-marca' : 'marca'} />
+  </div>
+  <span class="sello absolute top-[14%] left-[8%] grid place-items-center rounded-full" style={`width:${tamIcono * 1.9}px;height:${tamIcono * 1.9}px`}>
+    <Icono size={tamIcono} stroke-width={1.6} aria-hidden="true" />
+  </span>
+</figure>
+
+<style>
+  .ilustracion-nota {
+    border-radius: inherit;
+  }
+  .tono-claro {
+    background: var(--verde-niebla);
+  }
+  .tono-oscuro {
+    background: var(--verde-texto);
+  }
+  .tono-marca {
+    background: var(--verde-salitre);
+  }
+  .patron {
+    background-image: radial-gradient(rgb(30 42 11 / 0.09) 1.2px, transparent 1.4px);
+    background-size: 18px 18px;
+  }
+  .tono-oscuro .patron {
+    background-image: radial-gradient(rgb(207 224 138 / 0.14) 1.2px, transparent 1.4px);
+  }
+  .sello {
+    background: var(--blanco-hueso);
+    color: var(--verde-profundo);
+    box-shadow: 0 10px 30px -14px rgb(30 42 11 / 0.5);
+  }
+  .tono-oscuro .sello {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  :global([data-theme='dark']) .tono-claro {
+    background: #263214;
+  }
+  :global([data-theme='dark']) .tono-claro .patron {
+    background-image: radial-gradient(rgb(207 224 138 / 0.12) 1.2px, transparent 1.4px);
+  }
+</style>

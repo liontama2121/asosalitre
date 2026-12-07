@@ -1,0 +1,119 @@
+---
+import { MapPin, Mail, Clock, Send } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Autorizacion from '../components/Autorizacion.astro';
+import EstadoFormulario from '../components/EstadoFormulario.astro';
+import IconoMarca from '../components/IconoMarca.astro';
+import asociacion from '../content/asociacion.json';
+import sitio from '../content/sitio.json';
+
+const { horario, whatsapp, redes } = asociacion;
+const urlWa = `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(whatsapp.mensajeInicial)}`;
+const tiempo = sitio.contacto.tiempoRespuesta ?? 'Te responderemos lo antes posible.';
+---
+
+<BaseLayout
+  titulo="Contacto"
+  descripcion="Escríbele a ASOSALITRE: correo, WhatsApp, dirección de la sede (Carrera 68D No. 24A-50, Bogotá) y horario de atención."
+>
+  <CabeceraPagina titulo="Escríbenos" entradilla={`Responde ${sitio.contacto.responde}. ${tiempo}`} migas={[{ texto: 'Contacto' }]} />
+
+  <div class="contenedor grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
+    <form class="tarjeta grid gap-5 p-6 md:p-9" action="/api/contacto" method="post" data-formulario data-sin-servidor aria-labelledby="form-titulo">
+      <h2 id="form-titulo" class="text-[1.6rem]">Envíanos un mensaje</h2>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="campo">
+          <label for="c-nombre">Nombre</label>
+          <input id="c-nombre" name="nombre" class="entrada" required autocomplete="name" />
+        </div>
+        <div class="campo">
+          <label for="c-correo">Correo</label>
+          <input id="c-correo" name="correo" type="email" class="entrada" required autocomplete="email" />
+        </div>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="campo">
+          <label for="c-celular">Celular <span class="font-normal text-texto-2">(opcional)</span></label>
+          <input id="c-celular" name="celular" type="tel" inputmode="tel" class="entrada" autocomplete="tel" />
+        </div>
+        <div class="campo">
+          <label for="c-tema">Tema</label>
+          <select id="c-tema" name="tema" class="entrada" required>
+            <option value="">Elige un tema</option>
+            {sitio.contacto.temas.map((t) => <option>{t}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="c-mensaje">Mensaje</label>
+        <textarea id="c-mensaje" name="mensaje" class="entrada" required maxlength="2000"></textarea>
+      </div>
+      <Autorizacion id="c-autorizacion" />
+      <EstadoFormulario />
+      <button type="submit" class="btn btn-primario justify-self-start"><Send size={20} aria-hidden="true" /> Enviar mensaje</button>
+    </form>
+
+    <aside class="space-y-4" aria-label="Datos de contacto">
+      <a href={urlWa} target="_blank" rel="noopener" class="dato-contacto bg-tinta text-niebla">
+        <IconoMarca red="whatsapp" size={26} class="text-[var(--verde-salitre)]" />
+        <span>
+          <span class="font-display block text-[1.1rem] font-bold text-[var(--verde-salitre)]">WhatsApp</span>
+          <span>{whatsapp.visible}</span>
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </span>
+      </a>
+      <a href={`mailto:${asociacion.correo}`} class="dato-contacto tarjeta text-texto">
+        <Mail size={26} aria-hidden="true" class="text-accion" />
+        <span class="min-w-0">
+          <span class="font-display block text-[1.1rem] font-bold">Correo</span>
+          <span class="break-all">{asociacion.correo}</span>
+        </span>
+      </a>
+      <div class="dato-contacto tarjeta">
+        <MapPin size={26} aria-hidden="true" class="text-accion" />
+        <span>
+          <span class="font-display block text-[1.1rem] font-bold">Sede</span>
+          <span>{asociacion.direccion}</span>
+        </span>
+      </div>
+      <div class="dato-contacto tarjeta">
+        <Clock size={26} aria-hidden="true" class="text-accion" />
+        <span>
+          <span class="font-display block text-[1.1rem] font-bold">Horario</span>
+          <span class="block">{horario.dias}</span>
+          {horario.franjas.map((f) => <span class="block">{f}</span>)}
+          <span class="mt-2 block text-[0.88rem] text-texto-2">{horario.festivo} {horario.nota}</span>
+        </span>
+      </div>
+      <ul class="flex gap-2 pt-2" aria-label="Redes sociales">
+        {
+          redes.map((r) => (
+            <li>
+              <a href={r.url} class="grid h-12 w-12 place-items-center rounded-full bg-superficie-2 text-texto hover:bg-[var(--verde-salitre)] hover:text-tinta" aria-label={`${r.nombre}: ${r.usuario}`}>
+                <IconoMarca red={r.red as 'facebook' | 'instagram' | 'x'} size={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .dato-contacto {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-tarjeta);
+    text-decoration: none;
+  }
+  a.dato-contacto {
+    transition: transform 250ms var(--ease-salida);
+  }
+  a.dato-contacto:hover {
+    transform: translateY(-3px);
+  }
+</style>

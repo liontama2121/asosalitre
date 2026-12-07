@@ -1,0 +1,22 @@
+{
+  "ciclo": "2026 – 2027",
+  "eleccion": "Se elige en la Asamblea General Ordinaria de Delegados. La próxima asamblea se define en 2027.",
+  "_nota": "publicado:false muestra solo el cargo con avatar genérico. La gerencia lo activa desde el panel cuando cada persona autorice.",
+  "junta": [
+    { "nombre": "Darío Valles Portela", "cargo": "Presidente", "conjunto": "CR Pontoverdi", "publicado": false, "foto": null },
+    { "nombre": "Luis Humberto Beltrán Galvis", "cargo": "Vicepresidente General", "conjunto": "CR Puerto Vallarta", "publicado": false, "foto": null },
+    { "nombre": "Carlos Lanos", "cargo": "Vicepresidente Financiero", "conjunto": "CR Avenida Parque", "publicado": false, "foto": null },
+    { "nombre": "Andrés Concha", "cargo": "Vicepresidente de Comunicaciones", "conjunto": "CR Santa Mónica Club House", "publicado": false, "foto": null },
+    { "nombre": "Oscar Peña", "cargo": "Vicepresidente Institucional y de Seguridad", "conjunto": "CR Plaza Real I", "publicado": false, "foto": null },
+    { "nombre": "María Cristina Rojas", "cargo": "Vicepresidenta de Ambiente", "conjunto": "CR Balcones del Salitre", "publicado": false, "foto": null },
+    { "nombre": "Álvaro Neira", "cargo": "Vicepresidente de Bienestar", "conjunto": "CR Caicú", "publicado": false, "foto": null }
+  ],
+  "equipo": [
+    { "nombre": "David Cajicá Rincón", "cargo": "Gerente", "conjunto": "CR Plaza Real I", "publicado": true, "foto": null },
+    { "nombre": "Lorena Quinche", "cargo": "Auxiliar Administrativa", "conjunto": null, "publicado": false, "foto": null },
+    { "nombre": "Diana Carolina Calderón", "cargo": "Contadora", "conjunto": null, "publicado": false, "foto": null }
+  ],
+  "revisoria": [
+    { "nombre": "María Cristina Riveros", "cargo": "Revisora Fiscal", "conjunto": null, "publicado": true, "foto": null }
+  ]
+}

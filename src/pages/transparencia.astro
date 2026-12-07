@@ -1,0 +1,78 @@
+---
+import { FileText, Lock, FolderOpen, CalendarRange } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import sitio from '../content/sitio.json';
+
+// Los PDF se suben desde el panel a R2 (fase 5). Actas y convenios no se publican.
+const docs = sitio.transparencia.documentos;
+const informes = docs.find((d) => d.tipo === 'informes')!;
+const resto = docs.filter((d) => d.tipo !== 'informes');
+---
+
+<BaseLayout
+  titulo="Transparencia"
+  descripcion="Informes de gestión mensuales, estados financieros, certificado de la Cámara de Comercio y documentos de ASOSALITRE."
+>
+  <CabeceraPagina
+    titulo="Transparencia"
+    entradilla="Los documentos de la asociación, a la vista de todos los vecinos."
+    migas={[{ texto: 'Transparencia' }]}
+  />
+
+  <!-- Informes de gestión, destacados y ordenados por mes -->
+  <section class="contenedor py-16 md:py-24" aria-labelledby="informes-titulo">
+    <div class="tarjeta overflow-hidden">
+      <div class="grid gap-6 p-6 md:grid-cols-[auto_1fr] md:items-center md:p-9">
+        <span class="grid h-16 w-16 place-items-center rounded-2xl bg-[var(--verde-salitre)] text-tinta" aria-hidden="true">
+          <CalendarRange size={30} />
+        </span>
+        <div>
+          <h2 id="informes-titulo" class="text-[1.7rem] md:text-[2.1rem]">{informes.nombre}</h2>
+          <p class="mt-2 text-texto-2">{informes.descripcion}</p>
+        </div>
+      </div>
+      <div class="border-t border-linea bg-superficie-2 p-6 md:p-9">
+        {
+          informes.archivos.length === 0 ? (
+            <p class="flex items-start gap-3 text-texto-2">
+              <FolderOpen size={22} aria-hidden="true" class="mt-0.5 shrink-0" />
+              Aún no hay informes publicados. Aparecerán aquí, ordenados por mes, a medida que la gerencia los suba.
+            </p>
+          ) : null
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="diario py-16 md:py-24" aria-labelledby="docs-titulo">
+    <div class="contenedor">
+      <div class="filete-doble mb-5"></div>
+      <h2 id="docs-titulo" class="text-[1.7rem] md:text-[2.1rem]" data-titular>Documentos</h2>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2" data-revelar>
+        {
+          resto.map((d) => (
+            <li class="tarjeta flex items-start gap-4 p-6" data-revelar-hijo>
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-superficie-2 text-accion" aria-hidden="true">
+                {d.visibilidad === 'registrados' ? <Lock size={22} /> : <FileText size={22} />}
+              </span>
+              <div>
+                <h3 class="text-[1.15rem] leading-tight">{d.nombre}</h3>
+                {d.visibilidad === 'registrados' ? (
+                  <p class="mt-1 flex items-center gap-1.5 text-[0.92rem] text-texto-2">
+                    <Lock size={14} aria-hidden="true" /> Solo para vecinos registrados.{' '}
+                    <a href="/cuenta" class="enlace">
+                      Ingresar
+                    </a>
+                  </p>
+                ) : (
+                  <p class="mt-1 text-[0.92rem] text-texto-2">Documento en preparación.</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

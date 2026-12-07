@@ -1,0 +1,47 @@
+---
+/**
+ * Avatar 1:1. Con foto autorizada muestra la foto; sin ella, iniciales
+ * sobre verde niebla. Si la persona no ha autorizado (publicado=false),
+ * muestra un ícono de cargo genérico.
+ */
+import { UserRound } from '@lucide/astro';
+interface Props {
+  nombre: string;
+  publicado: boolean;
+  foto?: string | null;
+  tam?: 'md' | 'lg';
+}
+const { nombre, publicado, foto, tam = 'md' } = Astro.props;
+const iniciales = nombre
+  .split(' ')
+  .filter((p) => p.length > 2)
+  .slice(0, 2)
+  .map((p) => p[0])
+  .join('');
+const medida = tam === 'lg' ? 'h-24 w-24 text-[1.9rem]' : 'h-18 w-18 text-[1.45rem]';
+---
+
+{
+  publicado && foto ? (
+    <img src={foto} alt={`Foto de ${nombre}`} class:list={['aspect-square shrink-0 rounded-full object-cover', medida]} loading="lazy" />
+  ) : (
+    <span
+      class:list={['avatar font-display grid aspect-square shrink-0 place-items-center rounded-full font-bold', medida]}
+      aria-hidden="true"
+    >
+      {publicado ? iniciales : <UserRound size={tam === 'lg' ? 40 : 30} stroke-width={1.6} />}
+    </span>
+  )
+}
+
+<style>
+  .avatar {
+    background: var(--verde-niebla);
+    color: var(--verde-profundo);
+    box-shadow: inset 0 0 0 2px rgb(169 194 90 / 0.5);
+  }
+  :global([data-theme='dark']) .avatar {
+    background: #2e3b18;
+    color: var(--verde-salitre);
+  }
+</style>

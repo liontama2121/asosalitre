@@ -1,0 +1,87 @@
+---
+import { Inbox } from '@lucide/astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CabeceraPagina from '../../../components/CabeceraPagina.astro';
+import IlustracionNota from '../../../components/IlustracionNota.astro';
+import IconoMarca from '../../../components/IconoMarca.astro';
+import { secciones, muestra, urlNota } from '../../../lib/periodico';
+
+export function getStaticPaths() {
+  return secciones.map((s) => ({ params: { seccion: s.slug }, props: { slug: s.slug } }));
+}
+const { slug } = Astro.props as { slug: string };
+const sec = secciones.find((s) => s.slug === slug)!;
+const notas = muestra.filter((n) => n.seccion === slug);
+---
+
+<BaseLayout titulo={`${sec.nombre} · Periódico`} descripcion={`Notas de ${sec.nombre} del Periódico Ciudad Salitre.`}>
+  <CabeceraPagina titulo={sec.nombre} entradilla="Periódico Ciudad Salitre" migas={[{ texto: 'Periódico', href: '/periodico' }, { texto: sec.nombre }]} />
+
+  <nav aria-label="Secciones del periódico" class="contenedor mt-8">
+    <ul class="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]">
+      {
+        secciones.map((s) => (
+          <li class="shrink-0">
+            <a
+              href={`/periodico/${s.slug}`}
+              aria-current={s.slug === slug ? 'page' : undefined}
+              class="chip-seccion inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-display text-[0.88rem] font-semibold no-underline"
+            >
+              <s.Icono size={16} aria-hidden="true" />
+              {s.nombre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <section class="contenedor py-12 md:py-16" aria-label={`Notas de ${sec.nombre}`}>
+    {
+      notas.length ? (
+        <ul class="grid gap-6 md:grid-cols-2" data-revelar>
+          {notas.map((n) => (
+            <li data-revelar-hijo>
+              <article class="tarjeta group relative flex h-full flex-col overflow-hidden">
+                <IlustracionNota seccion={n.seccion} tono="oscuro" tamIcono={40} />
+                <div class="flex flex-1 flex-col gap-3 p-6">
+                  <h2 class="text-[1.4rem] leading-snug">
+                    <a href={urlNota(n)} class="text-texto no-underline after:absolute after:inset-0 group-hover:underline">
+                      {n.titular}
+                    </a>
+                  </h2>
+                  <p class="text-texto-2">{n.bajada}</p>
+                  <p class="mt-auto text-[0.88rem] font-medium">Nota de ejemplo · Gerencia Asosalitre</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="tarjeta max-w-2xl p-8 text-center md:p-12">
+          <Inbox size={44} aria-hidden="true" class="mx-auto text-accion" />
+          <h2 class="mt-4 text-[1.5rem]">Aún no hay notas en {sec.nombre}</h2>
+          <p class="mt-2 text-texto-2">Vuelve pronto o únete a los grupos de WhatsApp para recibir cada edición.</p>
+          <a href="/whatsapp" class="btn btn-primario mt-6">
+            <IconoMarca red="whatsapp" size={20} /> Unirme a los grupos
+          </a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .chip-seccion {
+    color: var(--texto);
+    box-shadow: inset 0 0 0 1.5px var(--linea);
+  }
+  .chip-seccion:hover {
+    background: var(--superficie-2);
+  }
+  .chip-seccion[aria-current='page'] {
+    background: var(--accion);
+    color: var(--sobre-accion);
+    box-shadow: none;
+  }
+</style>

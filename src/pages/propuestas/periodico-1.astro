@@ -1,0 +1,249 @@
+---
+import { ArrowRight, Clock, FileText, Download } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PropuestaBarra from '../../components/PropuestaBarra.astro';
+import AvisoMuestra from '../../components/AvisoMuestra.astro';
+import IlustracionNota from '../../components/IlustracionNota.astro';
+import EtiquetaSeccion from '../../components/EtiquetaSeccion.astro';
+import Skyline from '../../components/Skyline.astro';
+import IconoMarca from '../../components/IconoMarca.astro';
+import { secciones, muestra } from '../../lib/periodico';
+
+const [apertura, ...resto] = muestra;
+const laterales = resto.slice(0, 3);
+const bento = resto.slice(3, 7);
+---
+
+<BaseLayout titulo="Propuesta Periódico 1" descripcion="Propuesta de diseño del Periódico Ciudad Salitre." noIndex>
+  <PropuestaBarra actual="/propuestas/periodico-1" />
+  <AvisoMuestra />
+
+  <!-- Cabezote -->
+  <header class="contenedor pt-8 md:pt-12" aria-labelledby="cabezote">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-[0.9rem] text-texto-2">
+      <p class="font-medium">Edición 3 · bimestral y virtual</p>
+      <p>Publicado por ASOSALITRE, fundadores del periódico en 1993</p>
+    </div>
+    <h1
+      id="cabezote"
+      class="cabezote mt-3 text-[clamp(2.7rem,10.5vw,6rem)] leading-[0.92] tracking-[-0.045em]"
+    >
+      Ciudad Salitre
+    </h1>
+    <div class="cabezote-silueta mt-4 h-12 md:h-20" aria-hidden="true">
+      <Skyline alto="100%" ajuste="estirar" />
+    </div>
+  </header>
+
+  <!-- Riel de secciones -->
+  <nav aria-label="Secciones del periódico" class="riel sticky top-[4.25rem] z-20 border-y border-linea bg-fondo/95 backdrop-blur lg:top-[4.75rem]">
+    <ul class="contenedor flex snap-x gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+      <li class="snap-start">
+        <a href="/periodico" aria-current="page" class="riel-item">Portada</a>
+      </li>
+      {
+        secciones.map(({ slug, nombre, Icono }) => (
+          <li class="snap-start">
+            <a href={`/periodico/${slug}`} class="riel-item">
+              <Icono size={17} aria-hidden="true" />
+              {nombre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <!-- Apertura -->
+  <section class="contenedor grid gap-10 pt-10 md:pt-14 lg:grid-cols-[1.45fr_1fr] lg:gap-14" aria-label="Noticias principales">
+    <article class="apertura group relative">
+      <div class="apertura-img overflow-hidden rounded-[var(--radius-tarjeta)]">
+        <IlustracionNota seccion={apertura.seccion} tono="oscuro" tamIcono={64} />
+      </div>
+      <div class="mt-6">
+        <EtiquetaSeccion seccion={apertura.seccion} />
+        <h2 class="mt-3 text-[1.9rem] leading-[1.08] tracking-[-0.03em] md:text-[2.5rem]" data-titular>
+          <a href="#" class="titular-link text-texto no-underline after:absolute after:inset-0">{apertura.titular}</a>
+        </h2>
+        <p class="medida mt-4 text-[1.08rem] text-texto-2">{apertura.bajada}</p>
+        <p class="mt-4 text-[0.9rem] font-medium">Por Gerencia Asosalitre</p>
+      </div>
+    </article>
+
+    <div class="divide-y divide-linea" data-revelar>
+      {
+        laterales.map((n) => (
+          <article class="lateral group relative py-6 first:pt-0" data-revelar-hijo>
+            <EtiquetaSeccion seccion={n.seccion} />
+            <h3 class="mt-3 text-[1.3rem] leading-[1.2]">
+              <a href="#" class="titular-link text-texto no-underline after:absolute after:inset-0">{n.titular}</a>
+            </h3>
+            <p class="mt-2 line-clamp-2 text-[0.95rem] text-texto-2">{n.bajada}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Por secciones -->
+  <section class="contenedor mt-20 md:mt-28" aria-labelledby="mas-titulo">
+    <h2 id="mas-titulo" class="text-[1.8rem] md:text-[2.3rem]" data-titular>Más del barrio</h2>
+    <div class="bento mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr]" data-revelar>
+      {
+        bento.map((n, i) => (
+          <article
+            class:list={[
+              'tarjeta group relative flex flex-col overflow-hidden rounded-[var(--radius-tarjeta)] bg-superficie shadow-[0_10px_30px_-22px_rgb(30_42_11/0.6)]',
+              i === 0 && 'lg:row-span-2',
+              i === 3 && 'lg:col-span-2 lg:grid lg:grid-cols-[1fr_1.1fr]',
+            ]}
+            data-revelar-hijo
+          >
+            <div class="overflow-hidden">
+              <IlustracionNota
+                seccion={n.seccion}
+                proporcion={i === 0 ? '4/3' : '16/9'}
+                tono={i === 0 ? 'marca' : 'claro'}
+                tamIcono={i === 0 ? 52 : 34}
+                class="tarjeta-img"
+              />
+            </div>
+            <div class="flex flex-1 flex-col gap-3 p-5 md:p-6">
+              <EtiquetaSeccion seccion={n.seccion} class="self-start" />
+              <h3 class:list={['leading-[1.2]', i === 0 ? 'text-[1.5rem]' : 'text-[1.15rem]']}>
+                <a href="#" class="titular-link text-texto no-underline after:absolute after:inset-0">{n.titular}</a>
+              </h3>
+              {i === 0 && <p class="text-[0.98rem] text-texto-2">{n.bajada}</p>}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Edición en PDF -->
+  <section class="contenedor mt-20 md:mt-28" aria-labelledby="edicion-titulo">
+    <div class="edicion grid items-center gap-8 overflow-hidden rounded-[1.75rem] bg-superficie-2 p-6 md:grid-cols-[auto_1fr] md:gap-12 md:p-10" data-revelar>
+      <div class="portada-mini relative mx-auto aspect-[3/4] w-48 overflow-hidden rounded-xl bg-tinta p-4 text-niebla shadow-[0_24px_50px_-24px_rgb(30_42_11/0.8)] md:w-56" data-revelar-hijo aria-hidden="true">
+        <p class="font-display text-[0.7rem] font-semibold text-salitre">Edición 3</p>
+        <p class="font-display mt-1 text-[1.5rem] leading-none font-bold tracking-tight">Ciudad<br />Salitre</p>
+        <div class="absolute inset-x-0 bottom-0 h-24"><Skyline alto="100%" /></div>
+      </div>
+      <div data-revelar-hijo>
+        <h2 id="edicion-titulo" class="text-[1.7rem] md:text-[2.2rem]">La edición completa, en PDF</h2>
+        <p class="medida mt-3 text-texto-2">
+          El periódico es bimestral y virtual. Llega por los grupos institucionales de WhatsApp y queda guardado aquí.
+        </p>
+        <p class="mt-5 inline-flex items-center gap-2 rounded-full bg-superficie px-4 py-2 text-[0.92rem] font-medium">
+          <Clock size={18} aria-hidden="true" class="text-atencion" /> PDF en preparación
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" class="btn btn-primario" disabled aria-disabled="true">
+            <Download size={20} aria-hidden="true" /> Descargar PDF
+          </button>
+          <a href="/periodico/ediciones" class="btn btn-secundario">
+            <FileText size={20} aria-hidden="true" /> Ver ediciones
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Llamado a WhatsApp -->
+  <section class="contenedor mt-16" aria-labelledby="wa-titulo">
+    <div class="flex flex-col items-start gap-5 border-t-4 border-[var(--verde-salitre)] pt-8 md:flex-row md:items-center md:justify-between" data-revelar>
+      <h2 id="wa-titulo" class="max-w-[24ch] text-[1.5rem] md:text-[1.9rem]" data-revelar-hijo>
+        Recibe cada edición en tu celular
+      </h2>
+      <a href="/whatsapp" class="btn btn-primario" data-revelar-hijo data-magnetico>
+        <IconoMarca red="whatsapp" size={20} /> Únete a los grupos de WhatsApp
+        <ArrowRight size={20} aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .riel-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding-inline: 0.95rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    color: var(--texto);
+    text-decoration: none;
+    transition: background-color 200ms var(--ease-salida);
+  }
+  .riel-item:hover {
+    background: var(--superficie-2);
+  }
+  .riel-item[aria-current='page'] {
+    background: var(--verde-texto);
+    color: var(--verde-niebla);
+  }
+  :global([data-theme='dark']) .riel-item[aria-current='page'] {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .titular-link {
+    background-image: linear-gradient(var(--verde-salitre), var(--verde-salitre));
+    background-size: 0% 0.32em;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+    transition: background-size 350ms var(--ease-salida);
+  }
+  .group:hover .titular-link,
+  .titular-link:focus-visible {
+    background-size: 100% 0.32em;
+  }
+  :global([data-theme='dark']) .titular-link {
+    background-image: linear-gradient(rgb(207 224 138 / 0.35), rgb(207 224 138 / 0.35));
+  }
+  .tarjeta :global(.tarjeta-img),
+  .apertura-img > :global(*) {
+    transition: transform 600ms var(--ease-salida);
+  }
+  .tarjeta:hover :global(.tarjeta-img),
+  .apertura:hover .apertura-img > :global(*) {
+    transform: scale(1.04);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  import { animate, stagger, splitText, onScroll } from 'animejs';
+  import { hayMovimiento, levantarSilueta } from '../../scripts/movimiento';
+
+  if (hayMovimiento()) {
+    const { chars } = splitText('.cabezote', { chars: { wrap: 'clip' }, accessible: true });
+    animate(chars, {
+      translateY: ['105%', '0%'],
+      duration: 1100,
+      delay: stagger(45, { from: 'center', start: 100 }),
+      ease: 'outExpo',
+    });
+    levantarSilueta(document.querySelector('.cabezote-silueta'), { retraso: 500 });
+    animate('.riel li', {
+      opacity: [0, 1],
+      translateX: [20, 0],
+      delay: stagger(40, { start: 600 }),
+      duration: 700,
+      ease: 'outExpo',
+    });
+    // La imagen de apertura se descubre como una cortina.
+    animate('.apertura-img', {
+      clipPath: ['inset(0% 100% 0% 0% round 1rem)', 'inset(0% 0% 0% 0% round 1rem)'],
+      duration: 1400,
+      ease: 'inOutExpo',
+      autoplay: onScroll({ target: '.apertura', enter: 'bottom-=5% top' }),
+    });
+  }
+</script>

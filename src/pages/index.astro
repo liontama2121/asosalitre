@@ -1,0 +1,339 @@
+---
+import {
+  Megaphone,
+  ArrowRight,
+  ArrowUpRight,
+  HeartHandshake,
+  CalendarDays,
+  MessageCircle,
+  Vote,
+  CalendarX,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroAsosalitre from '../components/HeroAsosalitre.astro';
+import IlustracionNota from '../components/IlustracionNota.astro';
+import { muestra, seccion as buscarSeccion, urlNota } from '../lib/periodico';
+import { Ear, Landmark, Eye, TriangleAlert, Newspaper } from '@lucide/astro';
+import Cifras from '../components/Cifras.astro';
+import Skyline from '../components/Skyline.astro';
+import IconoMarca from '../components/IconoMarca.astro';
+import programas from '../content/programas.json';
+import sitio from '../content/sitio.json';
+import { icono } from '../lib/iconos';
+
+const destacados = programas.programas;
+const beneficios = sitio.afiliacion.beneficios.slice(0, 3);
+const [notaPrincipal, ...otrasNotas] = muestra;
+const notasLaterales = otrasNotas.slice(0, 3);
+---
+
+<BaseLayout
+  titulo="Inicio"
+  descripcion="ASOSALITRE, la asociación de copropiedades de Ciudad Salitre Occidental (UPZ 110, Fontibón, Bogotá). Periódico Ciudad Salitre, programas, eventos y atención a los vecinos."
+>
+  <!-- 1. Qué es ASOSALITRE -->
+  <HeroAsosalitre />
+
+  <!-- Cómo trabajamos: el proceso real de Respuestas por lo Nuestro -->
+  <section class="contenedor mt-20 md:mt-28" aria-labelledby="como-titulo">
+    <div class="filete-doble mb-5"></div>
+    <h2 id="como-titulo" class="text-[1.9rem] md:text-[2.6rem]" data-titular>Así trabajamos por el sector</h2>
+    <ol class="como mt-10 grid gap-8 md:grid-cols-3 md:gap-6" data-revelar>
+      <li class="paso" data-revelar-hijo>
+        <span class="paso-icono"><Ear size={26} aria-hidden="true" /></span>
+        <h3 class="mt-5 text-[1.35rem]">Escuchamos</h3>
+        <p class="mt-2 text-texto-2">Identificamos con administradores y vecinos las situaciones de seguridad, espacio público, movilidad y ambiente.</p>
+      </li>
+      <li class="paso" data-revelar-hijo>
+        <span class="paso-icono"><Landmark size={26} aria-hidden="true" /></span>
+        <h3 class="mt-5 text-[1.35rem]">Gestionamos</h3>
+        <p class="mt-2 text-texto-2">Llevamos los requerimientos a las entidades locales y distritales mediante derechos de petición.</p>
+      </li>
+      <li class="paso" data-revelar-hijo>
+        <span class="paso-icono"><Eye size={26} aria-hidden="true" /></span>
+        <h3 class="mt-5 text-[1.35rem]">Hacemos seguimiento</h3>
+        <p class="mt-2 text-texto-2">Seguimos cada caso y divulgamos la gestión con la comunidad.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 2. Accesos rápidos -->
+  <section class="contenedor mt-20 md:mt-28" aria-labelledby="accesos-titulo">
+    <div class="filete-doble mb-5"></div>
+    <h2 id="accesos-titulo" class="text-[1.9rem] md:text-[2.6rem]" data-titular>¿Qué necesitas hoy?</h2>
+    <ul class="accesos mt-8 grid gap-4 md:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr]" data-revelar>
+      <li class="md:col-span-3 lg:col-span-1 lg:row-span-2" data-revelar-hijo>
+        <a href="/reporta" class="acceso acceso-principal group flex h-full min-h-64 flex-col justify-between p-7 md:p-9">
+          <span class="grid h-16 w-16 place-items-center rounded-full bg-[var(--verde-salitre)] text-tinta">
+            <Megaphone size={30} aria-hidden="true" />
+          </span>
+          <span>
+            <span class="font-display block text-[1.9rem] leading-[1.1] font-bold md:text-[2.3rem]">Reporta una situación</span>
+            <span class="mt-3 block max-w-[34ch] text-[1.02rem] text-[#d9e3b8]">
+              Seguridad, espacio público, movilidad o ambiente. La gerencia lo gestiona ante las entidades.
+            </span>
+            <span class="flecha mt-6 inline-flex items-center gap-2 font-semibold text-[var(--verde-salitre)]">
+              Reportar ahora <ArrowRight size={20} aria-hidden="true" />
+            </span>
+          </span>
+        </a>
+      </li>
+      {
+        [
+          { href: '/programas', titulo: 'Conoce nuestros programas', texto: 'Seguridad, emprendimiento, emergencias y comunicaciones.', Icono: HeartHandshake, clase: 'lg:col-span-2' },
+          { href: '/eventos', titulo: 'Eventos', texto: 'Asambleas, jornadas y actividades.', Icono: CalendarDays, clase: '' },
+          { href: '/contacto', titulo: 'Contacto', texto: 'Escríbenos o visítanos en la sede.', Icono: MessageCircle, clase: '' },
+        ].map(({ href, titulo, texto, Icono, clase }) => (
+          <li class={clase} data-revelar-hijo>
+            <a href={href} class="acceso tarjeta group flex h-full min-h-40 flex-col justify-between gap-6 p-6">
+              <span class="flex items-center justify-between">
+                <span class="grid h-12 w-12 place-items-center rounded-full bg-superficie-2 text-accion">
+                  <Icono size={24} aria-hidden="true" />
+                </span>
+                <ArrowUpRight size={22} aria-hidden="true" class="flecha text-texto-2" />
+              </span>
+              <span>
+                <span class="font-display block text-[1.3rem] leading-tight font-bold text-texto">{titulo}</span>
+                <span class="mt-1 block text-[0.95rem] text-texto-2">{texto}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 3. Cifras -->
+  <Cifras />
+
+  <!-- Lo último del periódico -->
+  <section class="contenedor pb-20 md:pb-28" aria-labelledby="periodico-titulo">
+    <div class="filete-doble mb-5"></div>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="periodico-titulo" class="text-[1.9rem] md:text-[2.6rem]" data-titular>Periódico Ciudad Salitre</h2>
+      <a href="/periodico" class="enlace inline-flex min-h-12 items-center gap-2"><Newspaper size={18} aria-hidden="true" /> Ver la edición completa</a>
+    </div>
+    <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-[#fff6e5] px-3 py-1.5 text-[0.85rem] font-semibold text-[#5a3600]">
+      <TriangleAlert size={15} aria-hidden="true" /> Notas de ejemplo para ver cómo se verá el periódico
+    </p>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10">
+      <article class="nota-principal group relative" data-revelar>
+        <div class="overflow-hidden rounded-[var(--radius-tarjeta)]" data-revelar-hijo>
+          <IlustracionNota seccion={notaPrincipal.seccion} tono="oscuro" tamIcono={60} />
+        </div>
+        <div data-revelar-hijo>
+          <p class="mt-5 text-[0.9rem] font-semibold text-accion">{buscarSeccion(notaPrincipal.seccion).nombre}</p>
+          <h3 class="mt-2 text-[1.8rem] leading-[1.1] tracking-[-0.03em] md:text-[2.4rem]">
+            <a href={urlNota(notaPrincipal)} class="text-texto no-underline after:absolute after:inset-0 group-hover:underline">{notaPrincipal.titular}</a>
+          </h3>
+          <p class="mt-3 max-w-[60ch] text-[1.05rem] text-texto-2">{notaPrincipal.bajada}</p>
+        </div>
+      </article>
+      <ul class="divide-y divide-linea" data-revelar>
+        {
+          notasLaterales.map((n) => (
+            <li class="group relative py-5 first:pt-0" data-revelar-hijo>
+              <p class="text-[0.85rem] font-semibold text-accion">{buscarSeccion(n.seccion).nombre}</p>
+              <h3 class="mt-1.5 text-[1.25rem] leading-snug">
+                <a href={urlNota(n)} class="text-texto no-underline after:absolute after:inset-0 group-hover:underline">{n.titular}</a>
+              </h3>
+              <p class="mt-1.5 line-clamp-2 text-[0.95rem] text-texto-2">{n.bajada}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Programas -->
+  <section class="diario py-20 md:py-28" aria-labelledby="programas-titulo">
+    <div class="contenedor">
+      <div class="filete-doble mb-5"></div>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="programas-titulo" class="text-[1.9rem] md:text-[2.6rem]" data-titular>Nuestros programas</h2>
+        <a href="/programas" class="enlace inline-flex min-h-12 items-center gap-2">Ver todos <ArrowRight size={18} aria-hidden="true" /></a>
+      </div>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-revelar>
+        {
+          destacados.map((p, i) => {
+            const Icono = icono(p.icono);
+            return (
+              <li class:list={[i === 0 && 'md:col-span-2 lg:col-span-1 lg:row-span-2']} data-revelar-hijo>
+                <a
+                  href={`/programas/${p.slug}`}
+                  class:list={['programa tarjeta group flex h-full flex-col gap-4 p-6 md:p-7', i === 0 && 'programa-grande']}
+                >
+                  <span class="grid h-12 w-12 place-items-center rounded-full bg-[var(--verde-salitre)] text-tinta">
+                    <Icono size={24} aria-hidden="true" />
+                  </span>
+                  <span class:list={['font-display block leading-[1.15] font-bold text-texto', i === 0 ? 'text-[1.7rem]' : 'text-[1.25rem]']}>
+                    {p.nombre}
+                  </span>
+                  <span class="block text-[0.98rem] text-texto-2">{i === 0 ? p.deQueSeTrata : p.resumen}</span>
+                  {p.dato && (
+                    <span class="font-display text-[1.05rem] font-semibold text-accion">
+                      {p.dato.valor} {p.dato.texto}
+                    </span>
+                  )}
+                  {i === 0 && (
+                    <span class="pointer-events-none mt-auto -mx-6 -mb-6 h-24 md:-mx-7 md:-mb-7" aria-hidden="true">
+                      <Skyline alto="100%" />
+                    </span>
+                  )}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 y 6. Encuesta y eventos: estados vacíos -->
+  <section class="contenedor grid gap-4 py-20 md:grid-cols-2 md:py-24" aria-label="Participa">
+    <div class="tarjeta flex flex-col gap-3 p-7" data-revelar>
+      <Vote size={30} aria-hidden="true" class="text-accion" data-revelar-hijo />
+      <h2 class="text-[1.45rem]" data-revelar-hijo>Encuestas</h2>
+      <p class="text-texto-2" data-revelar-hijo>
+        No hay encuestas abiertas por ahora. Cuando la asociación publique una, podrás votar aquí con tu cuenta de vecino.
+      </p>
+      <a href="/encuestas" class="enlace mt-auto pt-2" data-revelar-hijo>Ir a encuestas</a>
+    </div>
+    <div class="tarjeta flex flex-col gap-3 p-7" data-revelar>
+      <CalendarX size={30} aria-hidden="true" class="text-accion" data-revelar-hijo />
+      <h2 class="text-[1.45rem]" data-revelar-hijo>Próximos eventos</h2>
+      <p class="text-texto-2" data-revelar-hijo>Aún no hay eventos programados. Síguenos en redes para enterarte.</p>
+      <a href="/eventos" class="enlace mt-auto pt-2" data-revelar-hijo>Ir a eventos</a>
+    </div>
+  </section>
+
+  <!-- 8. Afilia tu conjunto -->
+  <section class="afiliate-banda relative isolate overflow-hidden" aria-labelledby="afiliate-titulo">
+    <div class="contenedor grid gap-10 pt-16 pb-44 md:pt-20 md:pb-56 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div data-revelar>
+        <h2 id="afiliate-titulo" class="text-[2rem] leading-[1.08] md:text-[2.8rem]" data-revelar-hijo>Afilia tu conjunto</h2>
+        <p class="mt-4 max-w-[44ch] text-[1.08rem]" data-revelar-hijo>
+          Cuando tu conjunto se afilia, la gerencia gestiona sus solicitudes ante las autoridades y participa en los
+          programas de la asociación.
+        </p>
+        <a href="/afiliate" class="btn btn-tinta mt-7" data-revelar-hijo data-magnetico>
+          Ver beneficios y pasos <ArrowRight size={20} aria-hidden="true" />
+        </a>
+      </div>
+      <ul class="grid gap-3" data-revelar>
+        {
+          beneficios.map((b) => {
+            const Icono = icono(b.icono);
+            return (
+              <li class="flex items-start gap-4 rounded-2xl bg-white/70 p-5 text-tinta" data-revelar-hijo>
+                <Icono size={24} aria-hidden="true" class="mt-0.5 shrink-0 text-profundo" />
+                <span>{b.texto}</span>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+    <div class="afiliate-silueta absolute inset-x-0 bottom-0 -z-10 h-36 md:h-48" aria-hidden="true">
+      <Skyline alto="100%" ventanas tono="sobre-marca" />
+    </div>
+  </section>
+
+  <!-- 9. WhatsApp -->
+  <section class="contenedor mt-16" aria-labelledby="wa-titulo">
+    <div class="flex flex-col items-start gap-6 rounded-[1.75rem] bg-tinta p-7 text-niebla md:flex-row md:items-center md:justify-between md:p-10" data-revelar>
+      <div data-revelar-hijo>
+        <h2 id="wa-titulo" class="text-[1.7rem] text-[var(--verde-salitre)] md:text-[2.1rem]">Únete a los grupos de WhatsApp</h2>
+        <p class="mt-2 max-w-[46ch] text-[#d9e3b8]">
+          Recibe el periódico, los avisos de la gerencia y las convocatorias de la asociación en tu celular.
+        </p>
+      </div>
+      <a href="/whatsapp" class="btn btn-marca shrink-0" data-revelar-hijo data-magnetico>
+        <IconoMarca red="whatsapp" size={20} /> Inscribirme
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .paso-icono {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 999px;
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  @media (min-width: 48rem) {
+    .como {
+      position: relative;
+    }
+    .como::before {
+      content: '';
+      position: absolute;
+      top: 1.8rem;
+      left: 3.6rem;
+      right: 10%;
+      height: 2px;
+      background: repeating-linear-gradient(to right, var(--verde-medio) 0 10px, transparent 10px 18px);
+      z-index: -1;
+    }
+  }
+  .acceso {
+    text-decoration: none;
+    transition:
+      transform 300ms var(--ease-salida),
+      box-shadow 300ms var(--ease-salida);
+  }
+  .acceso:hover {
+    transform: translateY(-4px);
+  }
+  .acceso-principal {
+    border-radius: var(--radius-tarjeta);
+    background: var(--verde-texto);
+    color: #fff;
+    box-shadow: 0 24px 50px -30px rgb(30 42 11 / 0.8);
+  }
+  .acceso .flecha {
+    transition: transform 300ms var(--ease-salida);
+  }
+  .acceso:hover .flecha {
+    transform: translate(3px, -3px);
+  }
+  :global([data-theme='dark']) .acceso-principal {
+    background: #26330f;
+    box-shadow: 0 0 0 1px rgb(207 224 138 / 0.25);
+  }
+  .programa {
+    text-decoration: none;
+    transition: transform 300ms var(--ease-salida);
+  }
+  .programa:hover {
+    transform: translateY(-4px);
+  }
+  .programa-grande {
+    overflow: hidden;
+  }
+  .afiliate-banda {
+    background: var(--verde-salitre);
+    color: var(--verde-texto);
+  }
+  .btn-tinta {
+    background: var(--verde-texto);
+    color: #fff;
+  }
+  .btn-tinta:hover {
+    background: #2c3d11;
+  }
+</style>
+
+<script>
+  import { onScroll } from 'animejs';
+  import { hayMovimiento, levantarSilueta } from '../scripts/movimiento';
+  if (hayMovimiento()) {
+    const tl = levantarSilueta(document.querySelector('.afiliate-silueta'), { ritmo: 0.9 });
+    tl?.pause();
+    onScroll({ target: '.afiliate-banda', enter: 'bottom-=20% top', onEnter: () => tl?.play() });
+  }
+</script>
